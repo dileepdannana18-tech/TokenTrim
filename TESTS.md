@@ -24,4 +24,18 @@ Run `npm test` with Node.js 24 after `npm ci`. All current tests are in `tests/w
 - portfolio totals reconcile independently of line order
 - all model, task and quality combinations reconcile across boundary cases
 
-LLM response tests are pending the intake implementation.
+
+## Intake tests in `tests/intake.mjs`
+
+Run with `npm test`. These tests use SQLite and controlled provider responses. They require no model credentials and do not measure model accuracy.
+
+- multi-workload JSON maps missing values to labelled defaults, preserving explicit zero
+- invalid JSON, extra instructions, wrong numeric types and out-of-range data fail closed
+- server rejects oversized, empty and cross-site inputs before inference
+- timeout, malformed output and provider errors keep the manual path available
+- disabled AI and unavailable storage never call provider
+- simultaneous requests share one IP allowance
+- day budget is global and includes failed calls
+- Workers AI adapter sends a constrained schema and receives a typed response
+- loopback Ollama adapter sends schema and passes response through validation
+- worker entrypoint uses its own model, ignoring client pricing and model overrides
