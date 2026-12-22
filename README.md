@@ -9,9 +9,19 @@ With Node.js 24 and npm, run `npm ci` and `npm run dev`. Open http://localhost:3
 ## Decisions
 
 1. Use Next.js and TypeScript so input types can be reused by future server routes.
-2. Start with a static export to validate the manual path without an API dependency. Remove static export when enabling server handlers.
+2. Start with a static export to validate the manual path without an API dependency. Route the API through a separate Worker so manual mode remains usable without a backend.
 3. Store validated drafts only in the browser. This supports reloads without collecting an email but does not sync across devices.
 4. Keep the pricing table in source so reviewers can trace each price to a dated document. Refresh it manually when prices change.
 5. Display standard rates before discounts to give every optimisation a common comparison point.
 
-See [pricing](PRICING_SOURCES.md) and [checks](TESTS.md). This is a development build. AI intake, public reports and email are pending. The calculator compares the three cheapest qualifying models, evaluates routing, estimates batch and cache savings, and shows an optional capacity discount. See [model tiers](MODEL_TIERS.md) for the evidence and assumptions.
+See [pricing](PRICING_SOURCES.md) and [checks](TESTS.md). This is a development build. AI intake requires an enabled server. Public reports and email are pending. The calculator compares the three cheapest qualifying models, evaluates routing, estimates batch and cache savings, and shows an optional capacity discount. See [model tiers](MODEL_TIERS.md) for the evidence and assumptions.
+
+## AI-assisted entry
+
+On a machine running Ollama with `qwen3:4b` installed, use Node 24, run `npm ci` then `npm run local` and open http://127.0.0.1:3100. The loopback server sends descriptions only to Ollama on port 11434. No cloud keys are needed. The ordinary Next development server and static preview run in manual mode. “Review an example” uses an explicitly labelled fixture.
+
+For hosted inference use a Cloudflare Workers Free account, the included `wrangler.jsonc`, Workers AI and a dedicated D1 database. Run `npm run build`, sign in with Wrangler and create `tokentrim-db` using `npx wrangler d1 create tokentrim-db`. Add the returned database_id to the existing DB entry before running `npx wrangler d1 migrations apply DB --remote` and `npx wrangler deploy`. Confirm the Free plan before enabling the binding. No API keys or user secrets belong in this repository.
+
+The server accepts at most 1,200 characters and five extracted lines. It limits attempts to 3 per IP per minute and 10 globally per UTC day before calling the model. A missing binding, depleted quota, provider failure, validation failure or timeout leaves the manual form usable. The hosted timeout is 12 seconds and the local timeout is 35 seconds. Descriptions are not stored by the app. Only validated inputs are saved in the browser after confirmation. Read [prompts](PROMPTS.md) and [budget assumptions](PRICING_SOURCES.md#intake-budget).
+
+To test manually, use “Fill example”, extract the two lines, check the estimated fields and cancel. Check that the original workload remains. Repeat and confirm after editing the token counts. The cost report should update only after confirmation.

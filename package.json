@@ -6,8 +6,9 @@
     "test": "node --test tests/*.mjs",
     "dev": "node dev.mjs",
     "build": "next build --webpack",
-    "lint": "eslint app lib",
-    "typecheck": "tsc --noEmit"
+    "lint": "eslint app lib server",
+    "typecheck": "tsc --noEmit",
+    "local": "npm run build && node scripts/local.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.94.0",
@@ -20,6 +21,7 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.3",
     "typescript": "^6.0.3"
