@@ -1,8 +1,23 @@
 {
- "name":"tokentrim",
- "main":"server/worker.ts",
- "compatibility_date":"2026-06-01",
- "assets":{"directory":"./out","binding":"ASSETS","run_worker_first":["/api/*"]},
- "ai":{"binding":"AI"},
- "d1_databases":[{"binding":"DB","database_name":"tokentrim-db","migrations_dir":"drizzle"}]
+  "name": "tokentrim",
+  "main": "server/worker.ts",
+  "compatibility_date": "2026-06-01",
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "ai": {
+    "binding": "AI"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "tokentrim-db",
+      "migrations_dir": "drizzle",
+      "database_id": "8252fb80-9bfa-4fbc-8324-5b134cf1ce29"
+    }
+  ]
 }
