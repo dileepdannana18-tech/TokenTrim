@@ -41,3 +41,12 @@ Run with `npm test`. These tests use SQLite and controlled provider responses. T
 - worker entrypoint uses its own model, ignoring client pricing and model overrides
 - reject a detached model fragment instead of billing an extra default workload
 - rejoin linked per-item details only when workload fields agree
+
+## Public Worker checks on 2026-12-22
+
+These were interactive checks with live Workers AI, separate from the 31 automated tests.
+
+1. Extract 12,000 monthly support chats on GPT-6.2 Sol with 900 input and 150 output tokens, plus 50,000 ticket classifications on Claude Haiku 5.5 with all classification traffic eligible for batching. Confirm two distinct tasks and no displayed estimate before approval. Change the estimated classification input to 600, leave output at 100 and confirm. The baseline was $39.60 + $5.50 = $45.10 per month, also after reload.
+2. Extract the multi-sentence article example from PROMPTS.md. The first run incorrectly produced two lines. The validation-only change prevented billing the extra line but required manual entry. After the grouping change, the same text produced a single Gemini Carbon summarisation workload with 7,500 requests, 2,200 input tokens, 300 output tokens and 60% batch eligibility. Cancelling restored the $45.10 report.
+
+Model output can vary. Test results describe these runs only. Use the automated suite for invalid input and quota checks to avoid consuming the public allowance.
