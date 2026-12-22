@@ -1,0 +1,186 @@
+import { levers, report } from "../lib/engine";
+import { catalog, tierNames } from "../lib/catalog";
+import { sources, type Workload } from "../lib/workload";
+const usd = (n: number) =>
+  n > 0 && n < 0.01
+    ? "< $0.01"
+    : n.toLocaleString("en-US", { style: "currency", currency: "USD" });
+export default function Savings({ rows }: { rows: Workload[] }) {
+  const r = report(rows);
+  return (
+    <section className="savings" id="savings">
+      <div className="bar">
+        <h2>Where you could save</h2>
+        <a href="#usage">Edit usage ↑</a>
+      </div>
+      <div className="highlights">
+        {[
+          ["Optimised / month", r.net],
+          ["Monthly savings", r.saved],
+          ["Annual savings", r.annual],
+        ].map(([name, n]) => (
+          <div key={name}>
+            {name}
+            <strong>{usd(Number(n))}</strong>
+          </div>
+        ))}
+      </div>
+      {r.saved < 50 && (
+        <p className="flag">
+          {r.saved === 0
+            ? "Your setup is already efficient at these rates."
+            : "Potential savings are under $50 a month. Check whether a migration is worth your time."}
+        </p>
+      )}
+      <div className="breakdown">
+        <div>
+          <h3>Monthly savings by change</h3>
+          {levers.map((label, i) => (
+            <div className="lever" key={label}>
+              {label}
+              <div>
+                <div
+                  style={{
+                    width:
+                      (r.saved ? (100 * r.contributions[i]) / r.saved : 0) +
+                      "%",
+                  }}
+                />
+              </div>
+              <span>{usd(r.contributions[i])}</span>
+            </div>
+          ))}
+        </div>
+        <div className="offer">
+          <h3>Optional Meterline commitment</h3>
+          <p>
+            {r.saved > 1000
+              ? "Your estimate exceeds $1,000 in monthly savings. Discuss capacity needs with Meterline before committing. "
+              : ""}
+            An assumed 20% discount on the remaining bill would save another{" "}
+            <b>{usd(r.extra)}</b> per month.
+          </p>
+          <p>
+            With commitment <strong>{usd(r.afterCommitment)} / month</strong>
+          </p>
+        </div>
+      </div>
+      <h3>Workload comparison</h3>
+      {r.lines.map((l, i) => {
+        const w = rows[i],
+          t = l.target,
+          keep = w.model === t.model;
+        return (
+          <details key={i} open={i === 0}>
+            <summary>
+              {i + 1}. {w.task} · {w.model} →{" "}
+              {l.routed
+                ? "Route " + t.requests.toLocaleString("en-US") + " to "
+                : keep
+                  ? "Keep "
+                  : ""}
+              {t.model}{" "}
+              <span>
+                {usd(l.current.list)} → {usd(l.net)} / mo
+              </span>
+            </summary>
+            <p>
+              {l.belowFloor
+                ? "Your current model falls below the requested quality tier. No qualifying switch lowers your estimate. The figures keep your existing model."
+                : l.routed
+                  ? "Only the assumed easy requests move to the basic model. Keep the rest on the current model."
+                  : keep
+                    ? "No qualifying change reduces the estimate further at an equal or lower list cost."
+                    : "This is the lowest estimated qualifying option that also keeps list cost at or below current spend."}{" "}
+              Monthly savings of <b>{usd(l.saved)}</b>.
+            </p>
+            <p>
+              {w.quality} ·{" "}
+              {l.parts
+                .map(
+                  (p) =>
+                    p.model +
+                    " (" +
+                    p.delayed.toLocaleString("en-US") +
+                    " batched)",
+                )
+                .join(" + ")}
+            </p>
+            {l.route && !l.routed && (
+              <p>
+                Routing alternative ·{" "}
+                {l.route.easy.requests.toLocaleString("en-US")} easy requests to{" "}
+                {l.route.easy.model}, rest unchanged for {usd(l.route.net)} /
+                month including applicable discounts.
+              </p>
+            )}
+            {l.parts.map((p) => (
+              <p key={p.model} className="fine">
+                {p.model} ·{" "}
+                {p.batchAvailable
+                  ? "Batch saving " + usd(p.batch)
+                  : "No verified batch discount"}{" "}
+                ·{" "}
+                {!p.cacheAvailable
+                  ? "Cache estimate unavailable"
+                  : (w.input * w.prefix) / 100 < p.minimum
+                    ? "Prefix below " + p.minimum + " tokens"
+                    : "Cache saving " + usd(p.cache)}
+              </p>
+            ))}
+            <div className="options">
+              {l.options.map((o) => (
+                <div key={o.model}>
+                  <span>
+                    {tierNames[o.tier]} · {o.provider}
+                  </span>
+                  <h4>{o.model}</h4>
+                  <strong>{usd(o.net)} / mo</strong>
+                  <p>{catalog[o.model].reason}</p>
+                  <div className="links">
+                    <a
+                      href={catalog[o.model].source}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Evidence ↗
+                    </a>
+                    <a
+                      href={sources[o.provider]}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Rates ↗
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </details>
+        );
+      })}
+      <details>
+        <summary>How the estimate works</summary>
+        <p>
+          Compare keeping the model, switching all traffic, or routing up to 20%
+          of requests judged easy. Routing assumes a reliable rule already
+          exists. Frontier workloads never route down. Candidate prices include
+          eligible batch and cache reductions.
+        </p>
+        <p>
+          Batch gets half price on eligible requests at supported providers. On
+          remaining traffic, assume groups of five identical prefixes with one
+          cold request per group. Unverified discounts count as zero. The
+          optional commitment is shown separately.
+        </p>
+        <p>
+          Quality tiers are estimates based on model documentation and
+          benchmarks. Test a sample before switching. Check context limits,
+          access and billable reasoning tokens. DeepSeek uses peak rates. Gemini
+          3.8 Flash pricing is promotional through December 2026. Annual savings
+          assume constant rates and usage.
+        </p>
+      </details>
+    </section>
+  );
+}

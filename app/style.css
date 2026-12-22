@@ -326,3 +326,148 @@ dialog::backdrop {
     font-size: 13px;
   }
 }
+.jump {
+  justify-content: center;
+  background: #6035aa;
+  color: white;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 18px;
+}
+.savings {
+  margin-top: 28px;
+  scroll-margin-top: 20px;
+}
+.savings strong {
+  font-size: 18px;
+  letter-spacing: -0.03em;
+}
+.savings b {
+  float: none;
+}
+.highlights,
+.options,
+.breakdown {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 20px 0;
+}
+.highlights > div,
+.options > div,
+.offer {
+  padding: 20px;
+  border-radius: 14px;
+  background: #f7f5fb;
+  overflow-wrap: anywhere;
+}
+.highlights > div {
+  font-size: 14px;
+}
+.highlights > div:nth-child(2) {
+  background: #e8defc;
+}
+.highlights strong {
+  font-size: clamp(23px, 2.3vw, 34px);
+  margin-top: 8px;
+}
+.breakdown {
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 32px;
+  margin: 28px 0;
+}
+.lever {
+  display: grid;
+  grid-template-columns: 110px 1fr minmax(80px, auto);
+  gap: 12px;
+  align-items: center;
+  margin-top: 15px;
+  font-size: 14px;
+}
+.lever > div,
+.lever > div div {
+  background: #eeeaf5;
+  height: 10px;
+  border-radius: 8px;
+}
+.lever > div div {
+  background: #7650c1;
+}
+.lever span {
+  text-align: right;
+}
+.offer,
+.flag {
+  background: #fff2e9;
+}
+.flag {
+  padding: 12px;
+  border-radius: 10px;
+}
+.savings details {
+  border-top: 1px solid #e1dfe5;
+  margin-top: 18px;
+  padding-top: 18px;
+}
+summary {
+  cursor: pointer;
+  font-weight: bold;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+summary span {
+  color: #5b349d;
+  display: inline-block;
+  margin-left: 10px;
+}
+.options > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.options h4 {
+  font-size: 17px;
+  margin: 12px 0 4px;
+}
+.options p,
+.offer p,
+.fine,
+.options span {
+  font-size: 14px;
+}
+.options span {
+  color: #583498;
+  font-weight: 600;
+}
+.links {
+  margin-top: auto;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+@media (max-width: 760px) {
+  .highlights,
+  .options,
+  .breakdown {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .lever {
+    grid-template-columns: 92px 1fr auto;
+    gap: 6px;
+  }
+  .savings .bar {
+    flex-wrap: wrap;
+  }
+  summary span {
+    display: block;
+    margin: 3px 0;
+  }
+  .highlights > div {
+    padding: 14px;
+  }
+  .breakdown {
+    gap: 20px;
+  }
+}

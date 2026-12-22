@@ -1,4 +1,5 @@
 "use client";
+import Savings from "./Savings";
 import { useState, useEffect, useRef } from "react";
 import {
   Plus,
@@ -158,7 +159,7 @@ export default function Home() {
           </button>
         </nav>
       </header>
-      <main>
+      <main id="usage">
         <div className="intro">
           <span className="eyebrow">LLM COST CALCULATOR</span>
           <h1>
@@ -324,10 +325,15 @@ export default function Home() {
               ))}
             </article>
             <div className="note">
+              {valid && (
+                <a className="jump" href="#savings">
+                  View savings ↓
+                </a>
+              )}
               <h3>About this estimate</h3>
               <p>
-                Standard text rates in USD. No discounts applied. Repeated input
-                and batch eligibility are saved for later analysis.
+                Standard text rates in USD before discounts. Repeated input and
+                batch eligibility affect your savings below.
               </p>
               <a href={sources[w.provider]} target="_blank" rel="noreferrer">
                 {w.provider} pricing <ArrowUpRight />
@@ -347,6 +353,7 @@ export default function Home() {
             </div>
           </aside>
         </div>
+        {valid && <Savings rows={rows} />}
         <footer role="status">
           <Check />
           {status}

@@ -14,4 +14,4 @@ With Node.js 24 and npm, run `npm ci` and `npm run dev`. Open http://localhost:3
 4. Keep the pricing table in source so reviewers can trace each price to a dated document. Refresh it manually when prices change.
 5. Display standard rates before discounts to give every optimisation a common comparison point.
 
-See [pricing](PRICING_SOURCES.md) and [checks](TESTS.md). This is a development build. AI intake, optimisation, public reports and email are pending.
+See [pricing](PRICING_SOURCES.md) and [checks](TESTS.md). This is a development build. AI intake, public reports and email are pending. The calculator compares the three cheapest qualifying models, evaluates routing, estimates batch and cache savings, and shows an optional capacity discount. See [model tiers](MODEL_TIERS.md) for the evidence and assumptions.
