@@ -10,4 +10,18 @@ Run `npm test` with Node.js 24 after `npm ci`. All current tests are in `tests/w
 - reject unknown model and provider mismatch
 - restore only valid nonempty multi-line drafts
 
-The baseline tests do not yet prove that overlapping discounts are handled or that LLM output is validated. Add those cases alongside the engine and AI endpoint.
+## Optimisation tests in `tests/engine.mjs`
+
+- published entries cover every task with explicit source and valid tiers
+- one cold write and four reads at short-context Sol prices
+- skip short prefixes and single cold requests
+- batch and caching never claim the same tokens
+- replacement recomputes discounts solely on the new model
+- frontier locks out cheap routing and unqualified replacements
+- routing conserves requests and excludes replacement savings
+- no unsupported batch or cache discounts
+- efficient input stays unchanged before the optional commitment
+- portfolio totals reconcile independently of line order
+- all model, task and quality combinations reconcile across boundary cases
+
+LLM response tests are pending the intake implementation.
