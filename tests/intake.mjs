@@ -202,3 +202,21 @@ test("worker entrypoint uses its own model, ignoring client pricing and model ov
   });
   assert.equal((await worker.fetch(malicious, env)).status, 400);
 });
+test("reject a detached model fragment instead of billing an extra default workload", () => {
+  const job = { task: "Summarisation", requests: 7500, batch: 60 };
+  const details = {
+    provider: "Google",
+    model: "Gemini Carbon",
+    input: 2200,
+    output: 300,
+  };
+  assert.throws(
+    () => normalize({ lines: [job, details] }),
+    /Ambiguous extra workload/,
+  );
+  const { lines } = normalize({ lines: [{ ...job, ...details }] });
+  assert.equal(lines.length, 1);
+  assert.equal(lines[0].workload.requests, 7500);
+  assert.equal(lines[0].workload.input, 2200);
+  assert.equal(lines[0].workload.batch, 60);
+});

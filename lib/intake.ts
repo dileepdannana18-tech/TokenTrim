@@ -62,6 +62,9 @@ export function normalize(value: unknown) {
     typeof value === "string" ? JSON.parse(value) : value,
   );
   const lines = parsed.lines.map((item) => {
+    // A model-only fragment must not create a second bill with default traffic.
+    if (parsed.lines.length > 1 && !item.requests && !item.task)
+      throw Error("Ambiguous extra workload");
     if (!item.requests && !item.model && !item.task)
       throw Error("Missing workload");
     const owner = providers.find((p) =>

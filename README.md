@@ -1,5 +1,7 @@
 # TokenTrim
 
+[Open the live calculator](https://tokentrim.reachsky312.workers.dev)
+
 TokenTrim estimates monthly text API spend for engineers and founders running multiple LLM workloads. The first build separates input and output charges and saves edits in the current browser.
 
 ## Local development
@@ -14,7 +16,7 @@ With Node.js 24 and npm, run `npm ci` and `npm run dev`. Open http://localhost:3
 4. Keep the pricing table in source so reviewers can trace each price to a dated document. Refresh it manually when prices change.
 5. Display standard rates before discounts to give every optimisation a common comparison point.
 
-See [pricing](PRICING_SOURCES.md) and [checks](TESTS.md). This is a development build. AI intake requires an enabled server. Public reports and email are pending. The calculator compares the three cheapest qualifying models, evaluates routing, estimates batch and cache savings, and shows an optional capacity discount. See [model tiers](MODEL_TIERS.md) for the evidence and assumptions.
+See [pricing](PRICING_SOURCES.md) and [checks](TESTS.md). This is a development build. The public Worker provides AI-assisted entry through Cloudflare Workers AI and D1. The shared limit is ten attempts per UTC day. Manual entry continues when that allowance runs out. Public reports and email are pending. The calculator compares the three cheapest qualifying models, evaluates routing, estimates batch and cache savings, and shows an optional capacity discount. See [model tiers](MODEL_TIERS.md) for the evidence and assumptions.
 
 ## AI-assisted entry
 

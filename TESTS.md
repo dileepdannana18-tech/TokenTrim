@@ -39,3 +39,4 @@ Run with `npm test`. These tests use SQLite and controlled provider responses. T
 - Workers AI adapter sends a constrained schema and receives a typed response
 - loopback Ollama adapter sends schema and passes response through validation
 - worker entrypoint uses its own model, ignoring client pricing and model overrides
+- reject a detached model fragment instead of billing an extra default workload
