@@ -33,5 +33,6 @@ export const example:Workload={provider:'OpenAI',model:'GPT-6.2 Sol',task:'Chat'
 export function cost(w:Workload){
  const [i,o]=rates[w.provider][w.model];
  const input=w.requests*w.input*i/1e6,output=w.requests*w.output*o/1e6;
- return {input,output,total:input+output};
+ const total=w.requests*(w.input*Math.round(i*1000)+w.output*Math.round(o*1000))/1e9;
+ return {input,output,total};
 }
