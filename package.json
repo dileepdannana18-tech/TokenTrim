@@ -4,7 +4,7 @@
   "description": "",
   "scripts": {
     "test": "node --test tests/*.mjs",
-    "dev": "next dev",
+    "dev": "node dev.mjs",
     "build": "next build --webpack",
     "lint": "eslint app lib",
     "typecheck": "tsc --noEmit"
