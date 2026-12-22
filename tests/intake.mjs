@@ -220,3 +220,39 @@ test("reject a detached model fragment instead of billing an extra default workl
   assert.equal(lines[0].workload.input, 2200);
   assert.equal(lines[0].workload.batch, 60);
 });
+test("rejoin linked per-item details only when workload fields agree", () => {
+  const job = { requests: 7500, task: "Summarisation", batch: 60 };
+  const detail = {
+    provider: "Google",
+    model: "Gemini Carbon",
+    input: 2200,
+    output: 300,
+  };
+  const text =
+    "Summarise 7500 articles monthly with Gemini Carbon. Each article uses 2200 input tokens and 300 output tokens. 60% of requests can wait 24 hours.";
+  const parsed = normalize({ lines: [job, detail] }, text);
+  assert.equal(parsed.lines.length, 1);
+  assert.deepEqual(parsed.lines[0].workload, {
+    ...job,
+    ...detail,
+    prefix: 0,
+    quality: "Good enough is fine",
+  });
+  assert.throws(() =>
+    normalize({ lines: [job, { ...detail, batch: 90 }] }, text),
+  );
+  assert.throws(() =>
+    normalize(
+      { lines: [job, detail] },
+      text.replace("Each article", "Each ticket"),
+    ),
+  );
+  assert.throws(() =>
+    normalize({ lines: [job, detail] }, text + " Also send emails."),
+  );
+  assert.equal(
+    normalize({ lines: [job, { ...detail, requests: 500 }] }, text).lines
+      .length,
+    2,
+  );
+});

@@ -40,3 +40,4 @@ Run with `npm test`. These tests use SQLite and controlled provider responses. T
 - loopback Ollama adapter sends schema and passes response through validation
 - worker entrypoint uses its own model, ignoring client pricing and model overrides
 - reject a detached model fragment instead of billing an extra default workload
+- rejoin linked per-item details only when workload fields agree

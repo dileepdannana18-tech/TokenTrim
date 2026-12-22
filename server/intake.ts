@@ -100,7 +100,7 @@ export async function handle(request: Request, config: Settings) {
       infer(description, controller.signal),
       expiry,
     ]);
-    return reply(normalize(value));
+    return reply(normalize(value, description));
   } catch {
     return controller.signal.aborted
       ? fail("timeout", 504)

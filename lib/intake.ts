@@ -57,13 +57,55 @@ export const extraction = z.strictObject({
     .max(5),
 });
 
-export function normalize(value: unknown) {
+type Extracted = z.infer<typeof extraction>["lines"];
+// A follow-up like “Each article uses…” can arrive as a detached token record.
+// Require the counted noun to recur and both partial objects to agree.
+function groupDetails(lines: Extracted, description: string): Extracted {
+  if (lines.length !== 2) return lines;
+  const [job, detail] = lines[0].requests
+    ? [lines[0], lines[1]]
+    : [lines[1], lines[0]];
+  if (
+    !job.requests ||
+    !job.task ||
+    detail.requests ||
+    detail.task ||
+    (detail.input === undefined && detail.output === undefined)
+  )
+    return lines;
+  if (
+    keys.some(
+      (k) =>
+        job[k] !== undefined && detail[k] !== undefined && job[k] !== detail[k],
+    )
+  )
+    return lines;
+  const text = description.toLowerCase().replace(/(\d),(?=\d{3}\b)/g, "$1");
+  const subject = text.match(/\b(?:each|every|per)\s+([a-z]{3,})\b/g) ?? [];
+  const linked = subject.some((phrase) => {
+    const noun = phrase.split(/\s+/)[1];
+    return new RegExp("\\b" + job.requests + "\\s+" + noun + "s?\\b").test(
+      text,
+    );
+  });
+  if (
+    !linked ||
+    /\b(another|also|separate|second|instead|whereas|versus|plus)\b|[;+]/.test(
+      text,
+    )
+  )
+    return lines;
+  return [{ ...job, ...detail }];
+}
+
+export function normalize(value: unknown, description = "") {
   const parsed = extraction.parse(
     typeof value === "string" ? JSON.parse(value) : value,
   );
-  const lines = parsed.lines.map((item) => {
+  const grouped = groupDetails(parsed.lines, description);
+  const lines = grouped.map((item) => {
     // A model-only fragment must not create a second bill with default traffic.
-    if (parsed.lines.length > 1 && !item.requests && !item.task)
+    if (grouped.length > 1 && !item.requests && !item.task)
       throw Error("Ambiguous extra workload");
     if (!item.requests && !item.model && !item.task)
       throw Error("Missing workload");
