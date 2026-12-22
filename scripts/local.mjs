@@ -1,10 +1,22 @@
+import { reports } from "../server/reports.ts";
 import { createServer } from "node:http";
 import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
 import { handle, local } from "../server/intake.ts";
 const sqlite = new DatabaseSync(":memory:");
 sqlite.exec(readFileSync("drizzle/0000_intake.sql", "utf8"));
+sqlite.exec(readFileSync("drizzle/0001_reports.sql", "utf8"));
 const db = {
+  async batch(statements) {
+    sqlite.exec("BEGIN");
+    try {
+      for (const statement of statements) await statement.run();
+      sqlite.exec("COMMIT");
+    } catch (error) {
+      sqlite.exec("ROLLBACK");
+      throw error;
+    }
+  },
   prepare(sql) {
     const s = sqlite.prepare(sql);
     return {
@@ -23,7 +35,11 @@ const server = createServer(async (req, res) => {
       res.end('{"mode":"local"}');
       return;
     }
-    if (path === "/api/intake") {
+    if (
+      path === "/api/intake" ||
+      path === "/api/reports" ||
+      path.startsWith("/report/")
+    ) {
       const host = req.headers.host;
       if (!["localhost:3100", "127.0.0.1:3100"].includes(host)) {
         res.writeHead(403);
@@ -36,14 +52,17 @@ const server = createServer(async (req, res) => {
         body: req.method === "POST" ? req : undefined,
         duplex: "half",
       });
-      const response = await handle(request, {
-        db,
-        ip: req.socket.remoteAddress,
-        infer: local,
-        timeout: 35000,
-      });
+      const response =
+        path !== "/api/intake"
+          ? await reports(request, db, req.socket.remoteAddress)
+          : await handle(request, {
+              db,
+              ip: req.socket.remoteAddress,
+              infer: local,
+              timeout: 35000,
+            });
       res.writeHead(response.status, Object.fromEntries(response.headers));
-      res.end(await response.text());
+      res.end(Buffer.from(await response.arrayBuffer()));
       return;
     }
     const name = path === "/" ? "/index.html" : path;

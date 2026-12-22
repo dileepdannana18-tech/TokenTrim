@@ -1,0 +1,154 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { DatabaseSync } from "node:sqlite";
+import { readFileSync } from "node:fs";
+import worker from "../server/worker.ts";
+import { example } from "../lib/workload.ts";
+const contact = {
+  email: "private@example.org",
+  company: "SecretInc",
+  role: "Founder",
+  intent: "save",
+  consent: true,
+};
+const rows = [{ ...example, extra: "SecretInc" }];
+function setup() {
+  const sql = new DatabaseSync(":memory:");
+  for (const name of ["0000_intake", "0001_reports"])
+    sql.exec(readFileSync("drizzle/" + name + ".sql", "utf8"));
+  const DB = {
+    prepare(q) {
+      const stmt = sql.prepare(q);
+      return {
+        bind: (...v) => ({
+          first: () => stmt.get(...v),
+          run: () => stmt.run(...v),
+        }),
+      };
+    },
+    batch(stmts) {
+      sql.exec("BEGIN");
+      try {
+        stmts.forEach((s) => s.run());
+        sql.exec("COMMIT");
+      } catch (e) {
+        sql.exec("ROLLBACK");
+        throw e;
+      }
+    },
+  };
+  const get = (path, options = {}) =>
+    worker.fetch(new Request("https://example.org" + path, options), { DB });
+  const save = (data = { rows }, headers = {}) =>
+    get("/api/reports", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "cf-connecting-ip": "192.0.2.1",
+        ...headers,
+      },
+      body: JSON.stringify(data),
+    });
+  return { sql, get, save };
+}
+test("consent stores contacts separately and public responses omit private data", async () => {
+  const { sql, get, save } = setup();
+  const res = await save({ rows, contact });
+  assert.equal(res.status, 201);
+  const reply = await res.json();
+  assert.equal(reply.contactSaved, true);
+  assert.equal(
+    sql.prepare("select email from leads").get().email,
+    contact.email,
+  );
+  const html = await (await get(reply.path + "?company=SecretInc")).text();
+  assert.doesNotMatch(
+    JSON.stringify(reply) +
+      html +
+      sql.prepare("select snapshot from reports").get().snapshot,
+    /SecretInc|private@|Founder/,
+  );
+  for (const value of [
+    "$260.00",
+    "GPT-6.2 Sol",
+    "og:image",
+    "twitter:card",
+    reply.path + "/card.png",
+  ])
+    assert.ok(html.includes(value), value);
+});
+test("anonymous links remain independent after changes to volume", async () => {
+  const { get, save, sql } = setup();
+  const a = await (await save()).json();
+  const b = await (
+    await save({ rows: [{ ...example, requests: 80000 }] })
+  ).json();
+  assert.notEqual(a.path, b.path);
+  assert.match(await (await get(a.path)).text(), /260\.00/);
+  assert.match(await (await get(b.path)).text(), /520\.00/);
+  assert.equal(sql.prepare("select count(*) n from leads").get().n, 0);
+});
+test("invalid consent, email, length, provider and forged totals fail validation", async () => {
+  const { save } = setup();
+  for (const data of [
+    { rows, saved: 5 },
+    { rows: [{ ...example, provider: "Fake" }] },
+    ...[{ consent: false }, { email: "invalid" }, { role: "a".repeat(81) }].map(
+      (x) => ({ rows, contact: { ...contact, ...x } }),
+    ),
+    { rows: [{ ...example, extra: "a".repeat(24000) }] },
+  ])
+    assert.equal((await save(data)).status, 400);
+});
+test("origin, content type, method and unknown link checks", async () => {
+  const { get, save } = setup();
+  assert.equal(
+    (await save({ rows }, { origin: "https://other.example" })).status,
+    403,
+  );
+  assert.equal(
+    (await save({ rows }, { "content-type": "text/plain" })).status,
+    415,
+  );
+  assert.equal((await get("/api/reports")).status, 405);
+  assert.equal((await get("/report/" + crypto.randomUUID())).status, 404);
+});
+test("contact failure rolls back the public snapshot", async () => {
+  const { sql, save } = setup();
+  sql.exec(
+    "CREATE TRIGGER fail BEFORE INSERT ON leads BEGIN SELECT RAISE(ABORT,'test'); END;",
+  );
+  assert.equal((await save({ rows, contact })).status, 503);
+  assert.equal(sql.prepare("select count(*) n from reports").get().n, 0);
+});
+test("per IP limits separate contact and report requests", async (t) => {
+  t.mock.method(Date, "now", () => 180000);
+  const { save } = setup();
+  for (let i = 0; i < 3; i++)
+    assert.equal((await save({ rows, contact })).status, 201);
+  assert.equal((await save({ rows, contact })).status, 429);
+  for (let i = 0; i < 6; i++) assert.equal((await save()).status, 201);
+  assert.equal((await save()).status, 429);
+  assert.equal(
+    (await save({ rows }, { "cf-connecting-ip": "192.0.2.2" })).status,
+    201,
+  );
+});
+test("PNG cards vary by savings and support HEAD", async () => {
+  const { get, save } = setup();
+  async function png(requests) {
+    const { path } = await (
+      await save({ rows: [{ ...example, requests }] })
+    ).json();
+    const url = path + "/card.png";
+    const head = await get(url, { method: "HEAD" });
+    assert.equal(head.headers.get("content-type"), "image/png");
+    assert.equal(head.body, null);
+    const b = Buffer.from(await (await get(url)).arrayBuffer());
+    assert.equal(b.toString("ascii", 1, 4), "PNG");
+    assert.equal(b.readUInt32BE(16), 1200);
+    assert.equal(b.readUInt32BE(20), 630);
+    return b;
+  }
+  assert.notDeepEqual(await png(40000), await png(80000));
+});

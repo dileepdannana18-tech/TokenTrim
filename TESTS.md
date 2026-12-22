@@ -1,6 +1,6 @@
 # Automated checks
 
-Run `npm test` with Node.js 24 after `npm ci`. All current tests are in `tests/workload.mjs`.
+Run `npm test` with Node.js 24 after `npm ci`. The first group is in `tests/workload.mjs`..
 - per-million input and output billing
 - zero output
 - scale linearly with traffic
@@ -50,3 +50,13 @@ These were interactive checks with live Workers AI, separate from the 31 automat
 2. Extract the multi-sentence article example from PROMPTS.md. The first run incorrectly produced two lines. The validation-only change prevented billing the extra line but required manual entry. After the grouping change, the same text produced a single Gemini Carbon summarisation workload with 7,500 requests, 2,200 input tokens, 300 output tokens and 60% batch eligibility. Cancelling restored the $45.10 report.
 
 Model output can vary. Test results describe these runs only. Use the automated suite for invalid input and quota checks to avoid consuming the public allowance.
+
+## Report checks in `tests/reports.mjs`
+
+- consent stores contacts separately and public responses omit private data
+- anonymous links remain independent after changes to volume
+- invalid consent, email, length, provider and forged totals fail validation
+- origin, content type, method and unknown link checks
+- contact failure rolls back the public snapshot
+- per IP limits separate contact and report requests
+- PNG cards vary by savings and support HEAD

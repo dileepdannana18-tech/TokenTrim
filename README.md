@@ -16,7 +16,7 @@ With Node.js 24 and npm, run `npm ci` and `npm run dev`. Open http://localhost:3
 4. Keep the pricing table in source so reviewers can trace each price to a dated document. Refresh it manually when prices change.
 5. Display standard rates before discounts to give every optimisation a common comparison point.
 
-See [pricing](PRICING_SOURCES.md) and [checks](TESTS.md). This is a development build. The public Worker provides AI-assisted entry through Cloudflare Workers AI and D1. The shared limit is ten attempts per UTC day. Manual entry continues when that allowance runs out. Public reports and email are pending. The calculator compares the three cheapest qualifying models, evaluates routing, estimates batch and cache savings, and shows an optional capacity discount. See [model tiers](MODEL_TIERS.md) for the evidence and assumptions.
+See [pricing](PRICING_SOURCES.md) and [checks](TESTS.md). This is a development build. The public Worker provides AI-assisted entry through Cloudflare Workers AI and D1. The shared limit is ten attempts per UTC day. Manual entry continues when that allowance runs out. Public reports are available. Email delivery is pending. The calculator compares the three cheapest qualifying models, evaluates routing, estimates batch and cache savings, and shows an optional capacity discount. See [model tiers](MODEL_TIERS.md) for the evidence and assumptions.
 
 ## AI-assisted entry
 
@@ -27,3 +27,11 @@ For hosted inference use a Cloudflare Workers Free account, the included `wrangl
 The server accepts at most 1,200 characters and five extracted lines. It limits attempts to 3 per IP per minute and 10 globally per UTC day before calling the model. A missing binding, depleted quota, provider failure, validation failure or timeout leaves the manual form usable. The hosted timeout is 12 seconds and the local timeout is 35 seconds. Descriptions are not stored by the app. Only validated inputs are saved in the browser after confirmation. Read [prompts](PROMPTS.md) and [budget assumptions](PRICING_SOURCES.md#intake-budget).
 
 To test manually, use “Fill example”, extract the two lines, check the estimated fields and cancel. Check that the original workload remains. Repeat and confirm after editing the token counts. The cost report should update only after confirmation.
+
+## Sharing results
+
+Choose **Create public link** to save a snapshot without providing an email. The server recalculates the results. Anyone with the URL can view the models, tasks, monthly request counts and cost estimates. Links have no automatic expiry. Social previews include estimated monthly savings. Use synthetic workloads when demonstrating the app.
+
+The optional form saves contact details separately with explicit consent. It does not send email, schedule calls or deliver alerts. POST /api/reports accepts JSON up to 24,000 bytes. Each IP gets ten valid report attempts per fixed minute, including up to three contact saves.
+
+Apply both SQL files in drizzle in order to a new D1 database. Bind it as DB and configure your own database ID before deploying. For local sharing tests use npm run local. Local SQLite data disappears on restart.

@@ -1,12 +1,19 @@
-import { cloud, handle, type Database, type AI } from "./intake.ts";
+import { reports, type ReportDB } from "./reports.ts";
+import { cloud, handle, type AI } from "./intake.ts";
 type Bindings = {
-  DB?: Database;
+  DB?: ReportDB;
   AI?: AI;
   ASSETS?: { fetch: (request: Request) => Promise<Response> };
 };
 const worker = {
   async fetch(request: Request, env: Bindings) {
     const path = new URL(request.url).pathname;
+    if (path === "/api/reports" || path.startsWith("/report/"))
+      return reports(
+        request,
+        env.DB,
+        request.headers.get("CF-Connecting-IP") ?? undefined,
+      );
     if (path === "/api/intake") {
       return handle(request, {
         db: env.DB,

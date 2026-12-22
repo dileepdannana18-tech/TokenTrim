@@ -1,3 +1,4 @@
+import Share from "./Share";
 import { levers, report } from "../lib/engine";
 import { catalog, tierNames } from "../lib/catalog";
 import { sources, type Workload } from "../lib/workload";
@@ -15,6 +16,7 @@ export default function Savings({ rows }: { rows: Workload[] }) {
       </div>
       <div className="highlights">
         {[
+          ["Current / month", r.current],
           ["Optimised / month", r.net],
           ["Monthly savings", r.saved],
           ["Annual savings", r.annual],
@@ -32,6 +34,30 @@ export default function Savings({ rows }: { rows: Workload[] }) {
             : "Potential savings are under $50 a month. Check whether a migration is worth your time."}
         </p>
       )}
+      <div className="compare">
+        <div>
+          <span>Current spend</span>
+          <strong>{usd(r.current)}</strong>
+        </div>
+        <div className="track">
+          <div style={{ width: "100%" }} />
+        </div>
+        <div>
+          <span>After changes</span>
+          <strong>{usd(r.net)}</strong>
+        </div>
+        <div className="track optimised">
+          <div
+            style={{ width: (r.current ? (100 * r.net) / r.current : 0) + "%" }}
+          />
+        </div>
+        <p>
+          {(r.current ? (100 * r.saved) / r.current : 0).toFixed(1)}% lower
+          estimated monthly spend across {rows.length} workload
+          {rows.length === 1 ? "" : "s"}.
+        </p>
+      </div>
+      <Share key={JSON.stringify(rows)} rows={rows} saved={r.saved} />
       <div className="breakdown">
         <div>
           <h3>Monthly savings by change</h3>

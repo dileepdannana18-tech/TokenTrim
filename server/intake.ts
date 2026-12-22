@@ -9,7 +9,7 @@ ON CONFLICT(bucket) DO UPDATE SET uses=uses+1 WHERE uses < ?
 RETURNING uses`;
 export type Database = {
   prepare: (sql: string) => {
-    bind: (...values: (string | number)[]) => {
+    bind: (...values: (string | number | null)[]) => {
       first: () => Promise<unknown>;
       run: () => Promise<unknown>;
     };

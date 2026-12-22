@@ -5,19 +5,17 @@
   "assets": {
     "directory": "./out",
     "binding": "ASSETS",
-    "run_worker_first": [
-      "/api/*"
-    ]
+    "run_worker_first": ["/api/*", "/report/*"],
   },
   "ai": {
-    "binding": "AI"
+    "binding": "AI",
   },
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "tokentrim-db",
       "migrations_dir": "drizzle",
-      "database_id": "8252fb80-9bfa-4fbc-8324-5b134cf1ce29"
-    }
-  ]
+      "database_id": "8252fb80-9bfa-4fbc-8324-5b134cf1ce29",
+    },
+  ],
 }
