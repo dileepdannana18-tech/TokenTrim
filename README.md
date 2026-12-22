@@ -32,6 +32,14 @@ To test manually, use “Fill example”, extract the two lines, check the estim
 
 Choose **Create public link** to save a snapshot without providing an email. The server recalculates the results. Anyone with the URL can view the models, tasks, monthly request counts and cost estimates. Links have no automatic expiry. Social previews include estimated monthly savings. Use synthetic workloads when demonstrating the app.
 
-The optional form saves contact details separately with explicit consent. It does not send email, schedule calls or deliver alerts. POST /api/reports accepts JSON up to 24,000 bytes. Each IP gets ten valid report attempts per fixed minute, including up to three contact saves.
+The optional form saves contact details separately with explicit consent. The live demo has email disabled and does not schedule calls or deliver alerts. POST /api/reports accepts JSON up to 24,000 bytes. Each IP gets ten valid report attempts per fixed minute, including up to three contact saves.
 
 Apply both SQL files in drizzle in order to a new D1 database. Bind it as DB and configure your own database ID before deploying. For local sharing tests use npm run local. Local SQLite data disappears on restart.
+
+## Optional report email
+
+Set Worker secrets with `npx wrangler secret put RESEND_API_KEY`, `npx wrangler secret put REPORT_FROM` and `npx wrangler secret put REPORT_ORIGIN`. Use a sending-only key, a verified sender address and the canonical HTTPS origin without a trailing slash. Leave these unset to disable sending. Never put credentials in public variables or source files.
+
+Only consented saves attempt delivery. [Resend](https://resend.com/docs/api-reference/emails/send-email) receives the recipient and link after the database transaction commits. The provider accepting the request does not guarantee inbox placement. Attempts are limited to two per lowercased address and 25 globally per UTC day, including provider errors. There are no automatic retries. Copy the public link if delivery is unavailable.
+
+See [architecture](ARCHITECTURE.md), [launch plan](GTM.md), [economics](UNIT_ECONOMICS.md), [landing copy](LANDING_COPY.md) and [metrics](METRICS.md).

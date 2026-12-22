@@ -1,6 +1,7 @@
+import type { MailSettings } from "./mail.ts";
 import { reports, type ReportDB } from "./reports.ts";
 import { cloud, handle, type AI } from "./intake.ts";
-type Bindings = {
+type Bindings = MailSettings & {
   DB?: ReportDB;
   AI?: AI;
   ASSETS?: { fetch: (request: Request) => Promise<Response> };
@@ -13,6 +14,7 @@ const worker = {
         request,
         env.DB,
         request.headers.get("CF-Connecting-IP") ?? undefined,
+        env,
       );
     if (path === "/api/intake") {
       return handle(request, {

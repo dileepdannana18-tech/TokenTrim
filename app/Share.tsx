@@ -57,7 +57,11 @@ export default function Share({
       link(new URL(result.path, window.location.origin).href);
       status(
         result.contactSaved
-          ? "Contact saved. Copy the link below. No email has been sent."
+          ? result.delivery === "accepted"
+            ? "Report email accepted for delivery. You can also copy the link below."
+            : result.delivery === "unconfirmed"
+              ? "Contact saved. Email delivery is unconfirmed. Copy your link below."
+              : "Contact saved. No email was sent. Copy your link below."
           : "Report saved. Anyone with this link can view the snapshot.",
       );
       open(false);
@@ -118,7 +122,7 @@ export default function Share({
               ? "Meterline is a fictional company. This demo records interest only and does not book a call."
               : intent === "alert"
                 ? "This records your interest in future price alerts. Alerts are not active yet."
-                : "This saves your email with the report. Automatic email delivery is not active yet."}
+                : "You can copy your link immediately. Email delivery depends on availability."}
           </p>
           <div className="fields">
             <label>
@@ -160,7 +164,7 @@ export default function Share({
           <label className="consent">
             <input required type="checkbox" name="consent" />I agree to store
             these contact details privately for this request and create a public
-            report link.
+            report link. Send me a copy by email if available.
           </label>
           <button className="makeLink" disabled={pending}>
             Save details and create link

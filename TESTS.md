@@ -60,3 +60,10 @@ Model output can vary. Test results describe these runs only. Use the automated 
 - contact failure rolls back the public snapshot
 - per IP limits separate contact and report requests
 - PNG cards vary by savings and support HEAD
+- email uses the configured origin and limits each recipient across case variants
+- missing configuration skips delivery and provider errors leave a usable report
+- global email budget includes failed provider attempts
+
+## Mobile audit
+
+On 22 December 2026 the deployed calculator at https://tokentrim.reachsky312.workers.dev (commit 135d868, before the email adapter) scored 96 Performance, 100 Accessibility and 100 Best Practices in one Lighthouse mobile run through the workspace proxy. The assignment thresholds are 85, 90 and 90 respectively. Repeat after release with `npx lighthouse https://tokentrim.reachsky312.workers.dev --only-categories=performance,accessibility,best-practices`. Scores can vary with network conditions.

@@ -1,3 +1,4 @@
+import { sendReport } from "../server/mail.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
@@ -49,7 +50,7 @@ function setup() {
       },
       body: JSON.stringify(data),
     });
-  return { sql, get, save };
+  return { sql, get, save, DB };
 }
 test("consent stores contacts separately and public responses omit private data", async () => {
   const { sql, get, save } = setup();
@@ -151,4 +152,66 @@ test("PNG cards vary by savings and support HEAD", async () => {
     return b;
   }
   assert.notDeepEqual(await png(40000), await png(80000));
+});
+const settings = {
+  RESEND_API_KEY: "stub",
+  REPORT_FROM: "team@example.org",
+  REPORT_ORIGIN: "https://example.org",
+};
+test("email uses the configured origin and limits each recipient across case variants", async () => {
+  const { DB } = setup();
+  let calls = 0;
+  const id = crypto.randomUUID();
+  const send = async (url, init) => {
+    calls++;
+    assert.equal(url, "https://api.resend.com/emails");
+    assert.equal(init.headers["Idempotency-Key"], "report/" + id);
+    assert.ok(
+      JSON.parse(init.body).text.includes("https://example.org/report/" + id),
+    );
+    return Response.json({ id: "accepted" });
+  };
+  for (const address of ["a@example.org", "A@example.org"])
+    assert.equal(await sendReport(DB, settings, address, id, send), "accepted");
+  assert.equal(
+    await sendReport(DB, settings, "a@example.org", id, send),
+    "limited",
+  );
+  assert.equal(calls, 2);
+});
+test("missing configuration skips delivery and provider errors leave a usable report", async () => {
+  const { DB, save, get } = setup();
+  const reply = await (await save({ rows, contact })).json();
+  assert.equal(reply.delivery, "disabled");
+  assert.equal(
+    await sendReport(
+      DB,
+      settings,
+      contact.email,
+      reply.path.split("/").pop(),
+      async () => {
+        throw Error();
+      },
+    ),
+    "unconfirmed",
+  );
+  assert.equal((await get(reply.path)).status, 200);
+});
+test("global email budget includes failed provider attempts", async () => {
+  const { DB } = setup();
+  let calls = 0;
+  for (let i = 0; i < 26; i++) {
+    const state = await sendReport(
+      DB,
+      settings,
+      i + "@example.org",
+      crypto.randomUUID(),
+      async () => {
+        calls++;
+        return new Response(null, { status: 500 });
+      },
+    );
+    assert.equal(state, i === 25 ? "limited" : "unconfirmed");
+  }
+  assert.equal(calls, 25);
 });

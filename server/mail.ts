@@ -1,0 +1,64 @@
+import { reserveSQL, type Database } from "./intake.ts";
+export type MailSettings = {
+  RESEND_API_KEY?: string;
+  REPORT_FROM?: string;
+  REPORT_ORIGIN?: string;
+};
+export async function sendReport(
+  db: Database,
+  settings: MailSettings,
+  email: string,
+  id: string,
+  send: typeof fetch = fetch,
+) {
+  const {
+    RESEND_API_KEY: key,
+    REPORT_FROM: from,
+    REPORT_ORIGIN: origin,
+  } = settings;
+  if (!key || !from || !origin) return "disabled";
+  try {
+    if (new URL(origin).origin !== origin || !origin.startsWith("https://"))
+      return "disabled";
+    const day = Math.floor(Date.now() / 86400000);
+    const digest = await crypto.subtle.digest(
+      "SHA-256",
+      new TextEncoder().encode(day + ":" + email.toLowerCase()),
+    );
+    const recipient = Array.from(new Uint8Array(digest), (x) =>
+      x.toString(16).padStart(2, "0"),
+    ).join("");
+    const reserve = (bucket: string, max: number) =>
+      db
+        .prepare(reserveSQL)
+        .bind("mail:" + day + ":" + bucket, (day + 1) * 86400, max)
+        .first();
+    if (!(await reserve(recipient, 2)) || !(await reserve("total", 25)))
+      return "limited";
+    const response = await send("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: "Bearer " + key,
+        "Idempotency-Key": "report/" + id,
+      },
+      signal: AbortSignal.timeout(5000),
+      body: JSON.stringify({
+        from,
+        to: [email],
+        subject: "Your TokenTrim cost report",
+        text: [
+          "Here is the report requested on TokenTrim.",
+          origin + "/report/" + id,
+          "Anyone with this link can see the models, request counts and estimated savings. Share it only with people you trust.",
+          "If you did not request this report, you can ignore this message.",
+        ].join("\n\n"),
+      }),
+    });
+    if (!response.ok) return "unconfirmed";
+    const result = (await response.json()) as { id?: string };
+    return result.id ? "accepted" : "unconfirmed";
+  } catch {
+    return "unconfirmed";
+  }
+}

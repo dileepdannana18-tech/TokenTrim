@@ -1,3 +1,4 @@
+import { sendReport, type MailSettings } from "./mail.ts";
 import { z } from "zod";
 import { draft, type Workload } from "../lib/workload.ts";
 import { report, levers } from "../lib/engine.ts";
@@ -97,7 +98,12 @@ async function allow(db: Database, ip: string, lead: boolean) {
   if (!(await reserve("report", 10))) return false;
   return !lead || Boolean(await reserve("lead", 3));
 }
-async function create(req: Request, db: ReportDB, ip: string) {
+async function create(
+  req: Request,
+  db: ReportDB,
+  ip: string,
+  mail: MailSettings,
+) {
   const origin = req.headers.get("origin");
   if (origin && origin !== new URL(req.url).origin) return error(403);
   if (
@@ -136,7 +142,11 @@ async function create(req: Request, db: ReportDB, ip: string) {
     await db.batch([insert, details]);
   } else await insert.run();
   return Response.json(
-    { path: "/report/" + id, contactSaved: !!lead },
+    {
+      path: "/report/" + id,
+      contactSaved: !!lead,
+      delivery: lead ? await sendReport(db, mail, lead.email, id) : undefined,
+    },
     { status: 201, headers: { "Cache-Control": "no-store" } },
   );
 }
@@ -169,13 +179,19 @@ function html(s: Snapshot, url: string, date: string) {
    .join("")}
  <small>USD estimates at the time of creation. Annual savings assume 12 identical months. Optional capacity discounts are excluded. Verify model quality and prices before switching.</small></section><footer>Anyone with this link can view this snapshot. <a href="/">Start a new comparison</a></footer></main></body></html>`;
 }
-export async function reports(req: Request, db?: ReportDB, ip?: string) {
+export async function reports(
+  req: Request,
+  db?: ReportDB,
+  ip?: string,
+  mail: MailSettings = {},
+) {
   if (!db) return error(503);
   const url = new URL(req.url);
   try {
-    if (url.pathname === "/api/reports" && req.method !== "POST") return error(405);
+    if (url.pathname === "/api/reports" && req.method !== "POST")
+      return error(405);
     if (url.pathname === "/api/reports")
-      return ip ? await create(req, db, ip) : error(503);
+      return ip ? await create(req, db, ip, mail) : error(503);
     if (!["GET", "HEAD"].includes(req.method)) return error(405);
     const match = /^\/report\/([0-9a-f-]{36})(\/card\.png)?$/.exec(
       url.pathname,
