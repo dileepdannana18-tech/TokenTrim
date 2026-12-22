@@ -1,6 +1,6 @@
 # Automated checks
 
-Run `npm test` with Node.js 24 after `npm ci`. The first group is in `tests/workload.mjs`..
+Run `npm test` with Node.js 24 after `npm ci`. The first group is in `tests/workload.mjs`.
 - per-million input and output billing
 - zero output
 - scale linearly with traffic
@@ -23,6 +23,7 @@ Run `npm test` with Node.js 24 after `npm ci`. The first group is in `tests/work
 - efficient input stays unchanged before the optional commitment
 - portfolio totals reconcile independently of line order
 - all model, task and quality combinations reconcile across boundary cases
+- demo volume reconciles the displayed monthly and annual estimates
 
 
 ## Intake tests in `tests/intake.mjs`
@@ -67,3 +68,9 @@ Model output can vary. Test results describe these runs only. Use the automated 
 ## Mobile audit
 
 On 22 December 2026 the deployed calculator at https://tokentrim.reachsky312.workers.dev (commit 135d868, before the email adapter) scored 96 Performance, 100 Accessibility and 100 Best Practices in one Lighthouse mobile run through the workspace proxy. The assignment thresholds are 85, 90 and 90 respectively. Repeat after release with `npx lighthouse https://tokentrim.reachsky312.workers.dev --only-categories=performance,accessibility,best-practices`. Scores can vary with network conditions.
+
+## Release walkthrough
+
+The captioned demo uses the local build. Set the default workload to 12,000 requests, reload and check that it still shows $78.00 per month. Compare the three alternatives and create a link without email. Open the result and confirm $72.02 estimated monthly savings and $864.18 annual savings. The annual figure uses unrounded values, so multiplying the displayed monthly figure by 12 gives a slightly different number. When prices change, refresh the test and screenshots together.
+
+After deploying 16d411e the same mobile audit returned 99 Performance, 100 Accessibility and 100 Best Practices.

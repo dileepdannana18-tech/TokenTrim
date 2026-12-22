@@ -2,7 +2,19 @@
 
 [Open the live calculator](https://tokentrim.reachsky312.workers.dev)
 
-TokenTrim estimates monthly text API spend for engineers and founders running multiple LLM workloads. The first build separates input and output charges and saves edits in the current browser.
+TokenTrim estimates monthly text API spend for engineers and founders running multiple LLM workloads. Compare model changes, routing, caching and batching, then share a cost breakdown without sharing contact information.
+
+[Watch the 42-second captioned demo](https://tokentrim.reachsky312.workers.dev/demo.mp4) · [Open a sample report](https://tokentrim.reachsky312.workers.dev/report/703f1e37-e095-4779-854a-9c825b6c5679)
+
+## Walkthrough
+
+The local build uses a synthetic chat workload. The separate live sample above uses two workloads.
+
+| 1. Set volume and quality | 2. Compare monthly and annual estimates |
+|---|---|
+| ![Chat workload for 12,000 requests](docs/workload.webp) | ![Estimated savings and monthly costs](docs/savings.webp) |
+| **3. Check alternatives and evidence** | **4. Share a snapshot** |
+| ![Three qualifying models and cost differences](docs/comparison.webp) | ![Public report with $72.02 monthly savings](docs/report.webp) |
 
 ## Local development
 

@@ -119,3 +119,12 @@ test("all model, task and quality combinations reconcile across boundary cases",
           );
         }
 });
+
+test("demo volume reconciles the displayed monthly and annual estimates", () => {
+  const r = report([{ ...e, requests: 12000 }]);
+  assert.equal(r.current.toFixed(2), "78.00");
+  assert.equal(r.net.toFixed(2), "5.98");
+  assert.equal(r.saved.toFixed(2), "72.02");
+  assert.equal(r.annual.toFixed(2), "864.18");
+  close(r.annual, (r.current - r.net) * 12);
+});
