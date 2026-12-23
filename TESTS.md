@@ -74,3 +74,12 @@ On 22 December 2026 the deployed calculator at https://tokentrim.reachsky312.wor
 The captioned demo uses the local build. Set the default workload to 12,000 requests, reload and check that it still shows $78.00 per month. Compare the three alternatives and create a link without email. Open the result and confirm $72.02 estimated monthly savings and $864.18 annual savings. The annual figure uses unrounded values, so multiplying the displayed monthly figure by 12 gives a slightly different number. When prices change, refresh the test and screenshots together.
 
 After deploying 16d411e the same mobile audit returned 99 Performance, 100 Accessibility and 100 Best Practices.
+
+## Submission checks in `tests/submission.mjs`
+
+Run with `npm test` or `node --test tests/submission.mjs` from the project root.
+
+- Verify all 14 required Markdown files have exact case-sensitive names and nonempty contents.
+- Verify each relative README link and screenshot points to a nonempty file.
+
+These checks verify packaging only. The customer interviews, personal ratings, calendar history and live delivery require separate review.

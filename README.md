@@ -55,3 +55,7 @@ Set Worker secrets with `npx wrangler secret put RESEND_API_KEY`, `npx wrangler 
 Only consented saves attempt delivery. [Resend](https://resend.com/docs/api-reference/emails/send-email) receives the recipient and link after the database transaction commits. The provider accepting the request does not guarantee inbox placement. Attempts are limited to two per lowercased address and 25 globally per UTC day, including provider errors. There are no automatic retries. Copy the public link if delivery is unavailable.
 
 See [architecture](ARCHITECTURE.md), [launch plan](GTM.md), [economics](UNIT_ECONOMICS.md), [landing copy](LANDING_COPY.md) and [metrics](METRICS.md).
+
+## Development and research
+
+[Development notes](DEVLOG.md) · [Daily build log](BUILD_LOG.md) · [Customer conversations](CUSTOMER_CONVERSATIONS.md) · [Retrospective](RETRO.md)

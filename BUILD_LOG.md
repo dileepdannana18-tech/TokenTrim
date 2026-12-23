@@ -4,3 +4,10 @@
 **Learned:** DeepSeek lists two direct choices. Counting old aliases would misrepresent the options. The baseline uses peak prices until traffic timing is available.
 **Stuck on:** A single request produced a floating-point discrepancy. Combining charges before scaling fixed the test. A browser policy prevented a repeat interactive check of the savings page. Verified the three generated options and example figures in the production HTML. The separate private preview has no AI binding. Live testing on the public Worker exposed a model splitting the token details of one summarisation task into a second job. Added grouping instructions and two regression tests. The live retest returned one correct line. The first 31 automated tests passed. A report test caught a 503 on unsupported methods without an IP. Moved the method check ahead of the IP check. All 38 tests passed locally. Added three email tests with fake provider responses. All 41 passed. Live delivery remains disabled pending a verified sender and key. Customer conversations and personal ratings are still outstanding.
 **Tomorrow:** Connect email delivery when a verified sender is available. Validate pricing and task assumptions against user feedback.
+
+## Day 2 — 2026-12-23
+**Hours worked:** 0.05 (approximate assisted review and documentation time)
+**Shipped today:** Compared the public repository with the submission form. Added DEVLOG.md, a customer interview record with three research questions, README links and two packaging tests. All 44 tests passed locally.
+**Learned:** The form explicitly requires DEVLOG.md alongside BUILD_LOG.md. The development notes explain engineering decisions while this log records work by actual date.
+**Stuck on:** The interview guide contains questions but no participant evidence. The research record is still incomplete. Personal ratings and verified email delivery also remain open.
+**Tomorrow:** Review the first available interview notes for consent and specific product changes. Check report email delivery if a verified sender is available.

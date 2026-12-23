@@ -1,0 +1,25 @@
+# TokenTrim development notes
+
+[Daily build log](BUILD_LOG.md) · [Architecture](ARCHITECTURE.md) · [Test guide](TESTS.md)
+
+## 22 December 2026
+
+### Give every recommendation the same baseline
+
+The first cost calculation exposed a rounding difference on one request. Combining charges before scaling fixed the discrepancy (913ab2f). The calculator now keeps full precision through annualisation. For the [demo](https://tokentrim.reachsky312.workers.dev/demo.mp4), the monthly savings display rounds to $72.02. The annual figure is $864.18 because the underlying monthly estimate is $72.015.
+
+### Count jobs before counting tokens
+
+A live description of 7,500 articles split into two rows. The second row could acquire a default request count and inflate the bill. Rejecting detached fragments protected the total but forced manual entry (188a8a4). The next change joined compatible per-article details when the description linked them to a counted workload (7483e2d). The [live retest](TESTS.md) produced one row. Two separate tasks still needed separate rows.
+
+### Separate public estimates from private contact details
+
+A saved report needs to remain reproducible when the pricing table changes. The Worker recalculates on save and writes a snapshot. A separate table holds consented contact information (135d868). The email adapter runs after the database commit (16d411e), so provider failure leaves a working URL. Simulated provider tests cover failure and quotas. Live delivery still requires sender configuration.
+
+## 23 December 2026
+
+### Check the submission package
+
+The submission form names this file separately from BUILD_LOG.md. An audit also found an interview guide without a corresponding [customer research record](CUSTOMER_CONVERSATIONS.md). Added both files and regression checks for the required filenames and local README links. These checks run with npm test. They cannot establish the authenticity of interviews or assess the quality of the author's retrospective.
+
+Before submission, review the evidence in the research record, finish the [personal assessment](RETRO.md), verify live email delivery and compare the daily log with actual commit dates.
