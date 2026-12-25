@@ -21,7 +21,7 @@
 
 ## Day 4 — 2026-12-25
 **Hours worked:** 0.05 (approximate assisted work, excluding personal review)
-**Shipped today:** Added a private invoice comparison to the savings screen and three automated tests. The suite now passes 47 tests. Updated the research plan with a billing question to test in real conversations.
+**Shipped today:** Added a private invoice comparison to the savings screen and three automated tests. Then used three AI-generated scenarios to test invoice credits, quality limits and public snapshot privacy. All 50 tests passed. The simulations are documented separately from interview evidence.
 **Learned:** A cheaper list price can still exceed a discounted invoice. Comparing the proposed cost with the bill reveals that risk without changing the public estimate.
 **Stuck on:** No interviews are documented. The invoice scenarios are synthetic. Live email delivery and the author's self-assessment are still pending.
 **Tomorrow:** Check the invoice comparison with real users if available and review the release against the submission checklist.

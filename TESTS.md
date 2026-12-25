@@ -93,3 +93,11 @@ Run `node --test tests/invoice.mjs` or `npm test`. All three scenarios use synth
 - An empty field leaves the comparison blank. Negative, oversized and malformed amounts are rejected.
 
 For a manual check, set the example to 12,000 requests. Enter 65 under **Compare with your actual bill**. The $78 list estimate should be $13 above the bill. Enter 5 and check that the proposed change costs more than the bill. Change the request volume and verify that the invoice clears. The shared report should still contain only the list-based estimate.
+
+## Synthetic product scenarios in `tests/scenarios.mjs`
+
+Run `node --test tests/scenarios.mjs` or `npm test`. These cases exercise the published examples in [Customer conversations](CUSTOMER_CONVERSATIONS.md).
+
+- Check that comparing the model estimate against a discounted invoice reverses the apparent saving.
+- Tighten the quality requirement for a classification job and check the warning and batch-only savings.
+- Generate a two-line snapshot and verify that request volumes remain visible while private fields are excluded.

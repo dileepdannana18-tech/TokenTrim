@@ -1,6 +1,6 @@
 # TokenTrim retrospective
 
-This draft documents the assisted build through 22 December 2026. The personal assessment is pending Dileep’s review.
+This draft documents the assisted build through 25 December 2026. The personal assessment is pending Dileep’s review.
 
 ## 1. The hardest bug
 
@@ -39,6 +39,8 @@ OpenAI Codex in ChatGPT implemented substantial parts of this project, including
 One concrete coding error surfaced in a route test. The generated report handler checked for a client IP before rejecting an unsupported HTTP method. A request without an IP received a service-unavailable response even though the route did not accept that method. The test expected 405 and observed 503. Moving the method check earlier fixed the behavior and kept the regression test meaningful.
 
 The limits of this process matter. Mocked email responses demonstrate how the application handles acceptance, failure and quotas. They cannot demonstrate inbox delivery. The commercial projections are assumptions. AI cannot supply customer testimony, confirm personal experience or establish that a cheaper model will meet a particular team’s quality bar. Those claims need evidence outside the generated implementation.
+
+On 25 December, Codex also drafted three hypothetical buyer scenarios and tested their calculations. The scenarios exposed the difference between a list-price saving and a discounted invoice, the effect of a quality constraint and the visibility of exact request volumes. No interviews took place as part of that exercise. The scenarios are labelled separately from customer evidence.
 
 ## 5. Personal assessment
 
