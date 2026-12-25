@@ -1,6 +1,6 @@
 # Customer conversations
 
-**Status on 23 December 2026 — 0 of 3 interviews documented.** No participant quotes or findings have been supplied. This record is incomplete.
+**Status on 25 December 2026 — 0 of 3 interviews documented.** No participant quotes or findings have been supplied. This record is incomplete.
 
 ## Research questions
 
@@ -21,3 +21,7 @@ Write 150–300 words per person. Use initials or a name the participant has agr
 - Include at least three verbatim quotes approved for publication.
 - Explain which answer was surprising and which assumption it challenged.
 - Identify the specific product change that followed and link the relevant commit when available. Distinguish planned changes from shipped ones.
+
+## Prototype to evaluate
+
+The private invoice comparison was developed from a hypothetical case. Ask a participant to compare the list estimate with their actual spend without showing their invoice. Ask which figure they would take to a budget review and why. Record their response only after the conversation. No customer has been credited with this change.

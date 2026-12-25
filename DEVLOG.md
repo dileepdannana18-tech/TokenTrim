@@ -23,3 +23,11 @@ A saved report needs to remain reproducible when the pricing table changes. The 
 The submission form names this file separately from BUILD_LOG.md. An audit also found an interview guide without a corresponding [customer research record](CUSTOMER_CONVERSATIONS.md). Added both files and regression checks for the required filenames and local README links. These checks run with npm test. They cannot establish the authenticity of interviews or assess the quality of the author's retrospective.
 
 Before submission, review the evidence in the research record, finish the [personal assessment](RETRO.md), verify live email delivery and compare the daily log with actual commit dates.
+
+## 25 December 2026
+
+### What if a customer already pays less than list price?
+
+The calculator estimates savings from public rates. A team with a negotiated rate might already pay less than the recommended model would cost. Added a private comparison against the actual invoice, leaving the shared snapshot and its arithmetic unchanged. The new field lives outside both the workload schema and the report request. Changing workloads clears the comparison so an old invoice is never silently applied to new traffic.
+
+This change came from a hypothetical billing scenario. It has automated coverage but has not been validated in a customer interview.

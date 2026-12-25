@@ -1,3 +1,4 @@
+import Invoice from "./Invoice";
 import Share from "./Share";
 import { levers, report } from "../lib/engine";
 import { catalog, tierNames } from "../lib/catalog";
@@ -57,6 +58,11 @@ export default function Savings({ rows }: { rows: Workload[] }) {
           {rows.length === 1 ? "" : "s"}.
         </p>
       </div>
+      <Invoice
+        key={"invoice-" + JSON.stringify(rows)}
+        current={r.current}
+        net={r.net}
+      />
       <Share key={JSON.stringify(rows)} rows={rows} saved={r.saved} />
       <div className="breakdown">
         <div>

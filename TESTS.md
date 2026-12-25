@@ -83,3 +83,13 @@ Run with `npm test` or `node --test tests/submission.mjs` from the project root.
 - Verify each relative README link and screenshot points to a nonempty file.
 
 These checks verify packaging only. The customer interviews, personal ratings, calendar history and live delivery require separate review.
+
+## Invoice comparison in `tests/invoice.mjs`
+
+Run `node --test tests/invoice.mjs` or `npm test`. All three scenarios use synthetic amounts.
+
+- A discount can shrink or reverse estimated savings compared with the list price.
+- Zero, equal and higher invoice amounts produce the correct signed difference.
+- An empty field leaves the comparison blank. Negative, oversized and malformed amounts are rejected.
+
+For a manual check, set the example to 12,000 requests. Enter 65 under **Compare with your actual bill**. The $78 list estimate should be $13 above the bill. Enter 5 and check that the proposed change costs more than the bill. Change the request volume and verify that the invoice clears. The shared report should still contain only the list-based estimate.

@@ -11,3 +11,17 @@
 **Learned:** The form explicitly requires DEVLOG.md alongside BUILD_LOG.md. The development notes explain engineering decisions while this log records work by actual date.
 **Stuck on:** The interview guide contains questions but no participant evidence. The research record is still incomplete. Personal ratings and verified email delivery also remain open.
 **Tomorrow:** Review the first available interview notes for consent and specific product changes. Check report email delivery if a verified sender is available.
+
+## Day 3 — 2026-12-24
+**Hours worked:** 0 recorded
+**Shipped today:** No commits. This entry was added on 25 December after reviewing the repository history. No assisted project work was recorded for 24 December.
+**Learned:** No observations recorded.
+**Stuck on:** No activity recorded.
+**Tomorrow:** No plan recorded for this date.
+
+## Day 4 — 2026-12-25
+**Hours worked:** 0.05 (approximate assisted work, excluding personal review)
+**Shipped today:** Added a private invoice comparison to the savings screen and three automated tests. The suite now passes 47 tests. Updated the research plan with a billing question to test in real conversations.
+**Learned:** A cheaper list price can still exceed a discounted invoice. Comparing the proposed cost with the bill reveals that risk without changing the public estimate.
+**Stuck on:** No interviews are documented. The invoice scenarios are synthetic. Live email delivery and the author's self-assessment are still pending.
+**Tomorrow:** Check the invoice comparison with real users if available and review the release against the submission checklist.

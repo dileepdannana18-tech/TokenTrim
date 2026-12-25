@@ -59,3 +59,7 @@ See [architecture](ARCHITECTURE.md), [launch plan](GTM.md), [economics](UNIT_ECO
 ## Development and research
 
 [Development notes](DEVLOG.md) · [Daily build log](BUILD_LOG.md) · [Customer conversations](CUSTOMER_CONVERSATIONS.md) · [Retrospective](RETRO.md)
+
+## Compare a bill privately
+
+Open **Compare with your actual bill** under the savings chart and enter the pretax USD amount for the same workloads and month. The comparison uses the displayed list and optimised costs. For example, a $78 list estimate and a $65 invoice differ by $13. Existing discounts can make a proposed switch more expensive than staying put. The invoice field is held only in component state. It clears when you edit the workloads or reload, and is excluded from stored drafts and public reports.
