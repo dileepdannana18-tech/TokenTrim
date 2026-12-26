@@ -101,3 +101,16 @@ Run `node --test tests/scenarios.mjs` or `npm test`. These cases exercise the pu
 - Check that comparing the model estimate against a discounted invoice reverses the apparent saving.
 - Tighten the quality requirement for a classification job and check the warning and batch-only savings.
 - Generate a two-line snapshot and verify that request volumes remain visible while private fields are excluded.
+
+## 26 December release checks
+
+Run `npm test` with Node 24. Four additional checks bring the suite to 54 tests.
+
+- `tests/engine.mjs` checks the 50-line maximum with a billion requests per workload, 100,000 input and output tokens each and full batch eligibility. The $60 billion baseline reconciles with the individual savings and caching contributes zero.
+- `tests/reports.mjs` checks that the status response contains only the mode and mail configuration flag.
+- `tests/reports.mjs` verifies that insecure, malformed or noncanonical report origins cannot trigger provider calls.
+- `tests/reports.mjs` checks the shared headline for a quality warning on below-tier workloads and its absence on a qualifying example.
+
+### Local browser verification
+
+Use `npm run local` and inspect the default example, expanded invoice and contact form, maximum inputs, link controls and shared report at widths of 320, 375, 430, 768, 1024 and 1440 CSS pixels. A large report total previously exceeded its column by 23 pixels at 375. The repeat run showed no horizontal overflow in these cases. Editing the workload cleared the invoice. A local 375-pixel test with synthetic contact details reported that no email was sent and excluded both the email and company from the resulting public HTML.

@@ -215,3 +215,72 @@ test("global email budget includes failed provider attempts", async () => {
   }
   assert.equal(calls, 25);
 });
+
+test("public status exposes only configuration flags, never mail credentials", async () => {
+  const { DB } = setup();
+  for (const [env, expected] of [
+    [{ DB }, false],
+    [settings, false],
+    [{ DB, ...settings }, true],
+    [{ DB, ...settings, REPORT_FROM: " " }, false],
+  ]) {
+    const res = await worker.fetch(
+      new Request("https://example.org/api/status"),
+      env,
+    );
+    assert.equal(res.headers.get("cache-control"), "no-store");
+    assert.deepEqual(await res.json(), {
+      mode: "manual",
+      emailConfigured: expected,
+    });
+  }
+});
+
+test("unusable email origins never trigger a provider request", async () => {
+  const { DB } = setup();
+  let attempts = 0;
+  for (const origin of [
+    "https://example.org/path",
+    "http://example.org",
+    "bad URL",
+    "https://example.org?x=1",
+  ]) {
+    assert.equal(
+      await sendReport(
+        DB,
+        { ...settings, REPORT_ORIGIN: origin },
+        contact.email,
+        crypto.randomUUID(),
+        async () => {
+          attempts++;
+        },
+      ),
+      "disabled",
+    );
+  }
+  assert.equal(attempts, 0);
+});
+
+test("shared reports flag unmet quality targets above the totals only when applicable", async () => {
+  const { save, get } = setup();
+  for (const strict of [false, true]) {
+    const { path } = await (
+      await save({
+        rows: [
+          strict
+            ? {
+                ...example,
+                quality: "Must stay frontier",
+                task: "Classification / extraction",
+              }
+            : example,
+        ],
+      })
+    ).json();
+    const html = await (await get(path)).text();
+    assert.equal(
+      html.split("<hr>")[0].includes("Quality check required"),
+      strict,
+    );
+  }
+});

@@ -32,7 +32,7 @@ const server = createServer(async (req, res) => {
     const path = new URL(req.url, "http://localhost").pathname;
     if (path === "/api/status") {
       res.writeHead(200, { "Content-Type": "application/json" });
-      res.end('{"mode":"local"}');
+      res.end('{"mode":"local","emailConfigured":false}');
       return;
     }
     if (

@@ -63,3 +63,5 @@ See [architecture](ARCHITECTURE.md), [launch plan](GTM.md), [economics](UNIT_ECO
 ## Compare a bill privately
 
 Open **Compare with your actual bill** under the savings chart and enter the pretax USD amount for the same workloads and month. The comparison uses the displayed list and optimised costs. For example, a $78 list estimate and a $65 invoice differ by $13. Existing discounts can make a proposed switch more expensive than staying put. The invoice field is held only in component state. It clears when you edit the workloads or reload, and is excluded from stored drafts and public reports.
+
+Opening the contact form checks `/api/status`. The `emailConfigured` flag requires a database binding, nonblank sender and key, and a canonical HTTPS report origin. It reports configuration only. Verify the sender and check delivery separately before promising email to users.

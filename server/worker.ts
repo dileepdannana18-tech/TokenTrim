@@ -1,4 +1,4 @@
-import type { MailSettings } from "./mail.ts";
+import { mailConfigured, type MailSettings } from "./mail.ts";
 import { reports, type ReportDB } from "./reports.ts";
 import { cloud, handle, type AI } from "./intake.ts";
 type Bindings = MailSettings & {
@@ -25,7 +25,10 @@ const worker = {
     }
     if (path === "/api/status")
       return Response.json(
-        { mode: env.AI && env.DB ? "cloud" : "manual" },
+        {
+          mode: env.AI && env.DB ? "cloud" : "manual",
+          emailConfigured: !!env.DB && mailConfigured(env),
+        },
         { headers: { "Cache-Control": "no-store" } },
       );
     return (

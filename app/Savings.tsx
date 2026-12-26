@@ -9,6 +9,7 @@ const usd = (n: number) =>
     : n.toLocaleString("en-US", { style: "currency", currency: "USD" });
 export default function Savings({ rows }: { rows: Workload[] }) {
   const r = report(rows);
+  const needsReview = r.lines.some((line) => line.belowFloor);
   return (
     <section className="savings" id="savings">
       <div className="bar">
@@ -28,9 +29,16 @@ export default function Savings({ rows }: { rows: Workload[] }) {
           </div>
         ))}
       </div>
+      {needsReview && (
+        <p className="flag">
+          Quality check required. At least one workload remains below your
+          requested tier. Review its alternatives before relying on these
+          savings.
+        </p>
+      )}
       {r.saved < 50 && (
         <p className="flag">
-          {r.saved === 0
+          {r.saved === 0 && !needsReview
             ? "Your setup is already efficient at these rates."
             : "Potential savings are under $50 a month. Check whether a migration is worth your time."}
         </p>

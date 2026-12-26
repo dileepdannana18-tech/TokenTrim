@@ -1,6 +1,6 @@
 # TokenTrim retrospective
 
-This draft documents the assisted build through 25 December 2026. The personal assessment is pending Dileep’s review.
+This retrospective covers the assisted build through 26 December 2026.
 
 ## 1. The hardest bug
 
@@ -44,4 +44,10 @@ On 25 December, Codex also drafted three hypothetical buyer scenarios and tested
 
 ## 5. Personal assessment
 
-Pending the author’s own scores and reasoning for discipline, code quality, design sense, problem-solving and product thinking.
+These provisional ratings were drafted with Codex from the repository history, test results and remaining gaps. They describe the project at the 26 December review.
+
+- **Discipline — 6/10.** The build log records the missed day and explains why several milestones landed on one date, but spreading the work out would have left more time to find interview participants.
+- **Code quality — 8/10.** Sharing a typed cost engine between the browser and Worker keeps both estimates consistent, while maintaining separate HTML for the public report still creates a risk of inconsistent warnings.
+- **Design sense — 7/10.** The before-and-after costs are easy to compare, though testing a large bill at 375 pixels exposed an overflow that the default example concealed.
+- **Problem-solving — 8/10.** Tracing the extra workload back to extraction, checking the failure on a live example and adding tests for separate jobs addressed the actual cause of an inflated estimate.
+- **Product thinking — 6/10.** Comparing an invoice privately addresses a real mathematical limitation of list pricing, but the lack of interviews means there is no evidence yet that this feature helps a buyer make a decision.

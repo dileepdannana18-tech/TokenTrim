@@ -128,3 +128,22 @@ test("demo volume reconciles the displayed monthly and annual estimates", () => 
   assert.equal(r.annual.toFixed(2), "864.18");
   close(r.annual, (r.current - r.net) * 12);
 });
+
+test("maximum portfolio of fifty workloads stays finite with no double counting", () => {
+  const input = {
+    ...e,
+    requests: 1e9,
+    input: 100000,
+    output: 100000,
+    prefix: 100,
+    batch: 100,
+  };
+  const r = report(Array.from({ length: 50 }, () => input));
+  assert.equal(r.current, 60000000000);
+  assert.ok(Number.isFinite(r.annual));
+  close(
+    r.contributions.reduce((sum, n) => sum + n, 0),
+    r.saved,
+  );
+  assert.equal(r.contributions[3], 0);
+});

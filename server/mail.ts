@@ -4,6 +4,18 @@ export type MailSettings = {
   REPORT_FROM?: string;
   REPORT_ORIGIN?: string;
 };
+export function mailConfigured(settings: MailSettings) {
+  const { RESEND_API_KEY, REPORT_FROM, REPORT_ORIGIN } = settings;
+  if (!RESEND_API_KEY?.trim() || !REPORT_FROM?.trim() || !REPORT_ORIGIN)
+    return false;
+  try {
+    const url = new URL(REPORT_ORIGIN);
+    return url.protocol === "https:" && url.origin === REPORT_ORIGIN;
+  } catch {
+    return false;
+  }
+}
+
 export async function sendReport(
   db: Database,
   settings: MailSettings,
@@ -16,10 +28,8 @@ export async function sendReport(
     REPORT_FROM: from,
     REPORT_ORIGIN: origin,
   } = settings;
-  if (!key || !from || !origin) return "disabled";
+  if (!mailConfigured(settings)) return "disabled";
   try {
-    if (new URL(origin).origin !== origin || !origin.startsWith("https://"))
-      return "disabled";
     const day = Math.floor(Date.now() / 86400000);
     const digest = await crypto.subtle.digest(
       "SHA-256",

@@ -31,3 +31,9 @@ Before submission, review the evidence in the research record, finish the [perso
 The calculator estimates savings from public rates. A team with a negotiated rate might already pay less than the recommended model would cost. Added a private comparison against the actual invoice, leaving the shared snapshot and its arithmetic unchanged. The new field lives outside both the workload schema and the report request. Changing workloads clears the comparison so an old invoice is never silently applied to new traffic.
 
 This change came from a hypothetical billing scenario. It has automated coverage but has not been validated in a customer interview.
+
+## 26 December 2026
+
+Testing with maximum input values exposed a total wider than its column in the shared report. The layout now wraps the cost columns earlier, gives narrow screens larger controls and puts the contribution bars below their labels. A warning near the headline alerts readers when any workload misses the requested quality tier.
+
+The optional contact form checks mail configuration when opened. The Worker returns a boolean without revealing credentials or sender details. It cannot verify domain ownership or inbox delivery. A rejected or missing configuration leaves the copyable link available.

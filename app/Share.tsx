@@ -11,6 +11,29 @@ export default function Share({
   saved: number;
 }) {
   const [form, open] = useState(false);
+  const [emailStatus, setEmailStatus] = useState<
+    "checking" | "on" | "off" | "unknown"
+  >("checking");
+  async function checkDelivery() {
+    setEmailStatus("checking");
+    try {
+      const response = await fetch("/api/status", {
+        cache: "no-store",
+        signal: AbortSignal.timeout(4000),
+      });
+      if (!response.ok) throw Error();
+      const info = await response.json();
+      setEmailStatus(
+        info.emailConfigured === true
+          ? "on"
+          : info.emailConfigured === false
+            ? "off"
+            : "unknown",
+      );
+    } catch {
+      setEmailStatus("unknown");
+    }
+  }
   const [pending, busy] = useState(false);
   const [url, link] = useState("");
   const [message, status] = useState("");
@@ -101,6 +124,7 @@ export default function Share({
             disabled={pending}
             aria-expanded={form}
             onClick={() => {
+              if (!form) void checkDelivery();
               open(!form);
               status("");
             }}
@@ -122,7 +146,16 @@ export default function Share({
               ? "Meterline is a fictional company. This demo records interest only and does not book a call."
               : intent === "alert"
                 ? "This records your interest in future price alerts. Alerts are not active yet."
-                : "You can copy your link immediately. Email delivery depends on availability."}
+                : "You can save your contact details with this report."}
+          </p>
+          <p role="status">
+            {emailStatus === "on"
+              ? "We’ll request one email with your public report link."
+              : emailStatus === "off"
+                ? "Email delivery is off. You can create a link without providing contact details."
+                : emailStatus === "checking"
+                  ? "Checking email availability…"
+                  : "Email availability is unknown. Copy your link after saving."}
           </p>
           <div className="fields">
             <label>
@@ -164,7 +197,8 @@ export default function Share({
           <label className="consent">
             <input required type="checkbox" name="consent" />I agree to store
             these contact details privately for this request and create a public
-            report link. Send me a copy by email if available.
+            report link.{" "}
+            {emailStatus !== "off" && "Send me a copy by email if available."}
           </label>
           <button className="makeLink" disabled={pending}>
             Save details and create link

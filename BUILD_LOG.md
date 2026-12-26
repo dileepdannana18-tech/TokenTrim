@@ -25,3 +25,10 @@
 **Learned:** A cheaper list price can still exceed a discounted invoice. Comparing the proposed cost with the bill reveals that risk without changing the public estimate.
 **Stuck on:** No interviews are documented. The invoice scenarios are synthetic. Live email delivery and the author's self-assessment are still pending.
 **Tomorrow:** Check the invoice comparison with real users if available and review the release against the submission checklist.
+
+## Day 5 — 2026-12-26
+**Hours worked:** 0.1 (approximate assisted review and testing time)
+**Shipped today:** Fixed narrow report columns, improved mobile controls and moved quality warnings near the headline. Added an email configuration indicator and four regression tests. All 54 tests passed locally. Drafted provisional ratings with AI assistance.
+**Learned:** The default workload hid a 23-pixel overflow at 375 pixels. Maximum traffic and token counts reproduced it. Retested the calculator and report at six widths.
+**Stuck on:** The local test exercised the disabled-email path. Live inbox delivery has not been verified. Real interview evidence remains outstanding.
+**Tomorrow:** Recheck prices, run the final mobile audit, verify the public release and count actual commit dates before reviewing the submission form.
