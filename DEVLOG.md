@@ -37,3 +37,5 @@ This change came from a hypothetical billing scenario. It has automated coverage
 Testing with maximum input values exposed a total wider than its column in the shared report. The layout now wraps the cost columns earlier, gives narrow screens larger controls and puts the contribution bars below their labels. A warning near the headline alerts readers when any workload misses the requested quality tier.
 
 The optional contact form checks mail configuration when opened. The Worker returns a boolean without revealing credentials or sender details. It cannot verify domain ownership or inbox delivery. A rejected or missing configuration leaves the copyable link available.
+
+The production status check returned email disabled. Added an optional Brevo adapter alongside Resend and a recipient-free email draft for visitors who want to share a link themselves. The server accepts one configured provider at a time and never retries through a different vendor. Only simulated responses have been tested for Brevo.

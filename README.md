@@ -50,9 +50,14 @@ Apply both SQL files in drizzle in order to a new D1 database. Bind it as DB and
 
 ## Optional report email
 
-Set Worker secrets with `npx wrangler secret put RESEND_API_KEY`, `npx wrangler secret put REPORT_FROM` and `npx wrangler secret put REPORT_ORIGIN`. Use a sending-only key, a verified sender address and the canonical HTTPS origin without a trailing slash. Leave these unset to disable sending. Never put credentials in public variables or source files.
+Configure exactly one provider through Cloudflare Worker secrets. Use `npx wrangler secret put REPORT_FROM` for the verified sender address and `npx wrangler secret put REPORT_ORIGIN` for the canonical HTTPS origin without a trailing slash. For TokenTrim the origin is `https://tokentrim.reachsky312.workers.dev`.
 
-Only consented saves attempt delivery. [Resend](https://resend.com/docs/api-reference/emails/send-email) receives the recipient and link after the database transaction commits. The provider accepting the request does not guarantee inbox placement. Attempts are limited to two per lowercased address and 25 globally per UTC day, including provider errors. There are no automatic retries. Copy the public link if delivery is unavailable.
+- [Resend](https://resend.com/docs/api-reference/emails/send-email) uses `npx wrangler secret put RESEND_API_KEY` with a sending-only key.
+- [Brevo](https://developers.brevo.com/reference/send-transac-email) uses `npx wrangler secret put BREVO_API_KEY`. Use a bare email address for the sender. Verify the sender and confirm transactional sending is active in the Brevo dashboard.
+
+Setting both keys disables automatic sending to avoid routing private information to the wrong service. Leave these unset to disable sending. Never put credentials in public variables or source files.
+
+Only consented saves attempt delivery. The configured provider receives the recipient and link after the database transaction commits. The provider accepting the request does not guarantee inbox placement. Attempts are limited to two per lowercased address and 25 globally per UTC day, including provider errors. There are no automatic retries. Copy the public link if delivery is unavailable.
 
 See [architecture](ARCHITECTURE.md), [launch plan](GTM.md), [economics](UNIT_ECONOMICS.md), [landing copy](LANDING_COPY.md) and [metrics](METRICS.md).
 
@@ -65,3 +70,6 @@ See [architecture](ARCHITECTURE.md), [launch plan](GTM.md), [economics](UNIT_ECO
 Open **Compare with your actual bill** under the savings chart and enter the pretax USD amount for the same workloads and month. The comparison uses the displayed list and optimised costs. For example, a $78 list estimate and a $65 invoice differ by $13. Existing discounts can make a proposed switch more expensive than staying put. The invoice field is held only in component state. It clears when you edit the workloads or reload, and is excluded from stored drafts and public reports.
 
 Opening the contact form checks `/api/status`. The `emailConfigured` flag requires a database binding, nonblank sender and key, and a canonical HTTPS report origin. It reports configuration only. Verify the sender and check delivery separately before promising email to users.
+
+
+After creating a link, **Open email draft** launches the visitor’s configured mail app with a blank recipient and the public report URL. The visitor decides whether to send. This manual option works separately from automatic transactional delivery.

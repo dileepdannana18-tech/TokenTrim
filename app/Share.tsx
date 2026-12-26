@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Copy, Link2, Mail, Check } from "lucide-react";
 import type { Workload } from "../lib/workload";
-import { bands, type Intent } from "../lib/share";
+import { bands, reportEmailDraft, type Intent } from "../lib/share";
 
 export default function Share({
   rows,
@@ -220,6 +220,9 @@ export default function Share({
           </button>
           <a href={url} target="_blank" rel="noreferrer">
             Open report ↗
+          </a>
+          <a href={reportEmailDraft(url)}>
+            <Mail /> Open email draft
           </a>
         </div>
       )}

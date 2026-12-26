@@ -13,7 +13,7 @@ flowchart TD
   I --> J[(D1 snapshots)]
   I -->|Consent| K[(D1 leads)]
   J --> L[Public HTML and PNG]
-  K -->|Configured and within quota| M[Resend report link]
+  K -->|Configured and within quota| M[Resend or Brevo report link]
 ```
 
 ## Why these boundaries

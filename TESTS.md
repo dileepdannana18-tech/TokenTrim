@@ -114,3 +114,13 @@ Run `npm test` with Node 24. Four additional checks bring the suite to 54 tests.
 ### Local browser verification
 
 Use `npm run local` and inspect the default example, expanded invoice and contact form, maximum inputs, link controls and shared report at widths of 320, 375, 430, 768, 1024 and 1440 CSS pixels. A large report total previously exceeded its column by 23 pixels at 375. The repeat run showed no horizontal overflow in these cases. Editing the workload cleared the invoice. A local 375-pixel test with synthetic contact details reported that no email was sent and excluded both the email and company from the resulting public HTML.
+
+## Email options in `tests/reports.mjs`
+
+Run `npm test` or `node --test tests/reports.mjs`.
+
+- Verify that a manual mail draft contains the saved URL and privacy warning with no preset address or contact fields.
+- Check Brevo’s API URL, credential header, message contents and provider receipt with simulated responses.
+- Disable ambiguous configuration and invalid senders. Reject the wrong receipt format without retries or provider switching.
+
+These tests do not confirm real inbox delivery.

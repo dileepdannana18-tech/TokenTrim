@@ -284,3 +284,69 @@ test("shared reports flag unmet quality targets above the totals only when appli
     );
   }
 });
+
+test("manual email draft has no recipient and includes only the report URL and a visibility warning", async () => {
+  const { reportEmailDraft } = await import("../lib/share.ts");
+  const { save } = setup();
+  const { path, delivery } = await (await save({ rows, contact })).json();
+  assert.equal(delivery, "disabled");
+  const url = "https://example.org" + path;
+  const draft = new URL(reportEmailDraft(url));
+  assert.equal(draft.protocol, "mailto:");
+  assert.equal(draft.pathname, "");
+  assert.deepEqual([...draft.searchParams.keys()], ["subject", "body"]);
+  const body = draft.searchParams.get("body");
+  assert.ok(body.includes(url));
+  assert.match(body, /Anyone with this link/);
+  assert.doesNotMatch(body, /private@|SecretInc|Founder/);
+});
+
+const brevo = {
+  REPORT_ORIGIN: settings.REPORT_ORIGIN,
+  REPORT_FROM: settings.REPORT_FROM,
+  BREVO_API_KEY: "fake-test-key",
+};
+test("Brevo sends only the selected report link and returns the provider receipt", async () => {
+  const { DB } = setup();
+  const id = crypto.randomUUID();
+  let sent;
+  const status = await sendReport(
+    DB,
+    brevo,
+    contact.email,
+    id,
+    async (url, init) => {
+      sent = { url, init };
+      return Response.json(
+        { messageId: "<test@example.org>" },
+        { status: 201 },
+      );
+    },
+  );
+  assert.equal(status, "accepted");
+  assert.equal(sent.url, "https://api.brevo.com/v3/smtp/email");
+  assert.equal(sent.init.headers["api-key"], brevo.BREVO_API_KEY);
+  assert.equal(sent.init.headers.Authorization, undefined);
+  assert.equal(sent.init.redirect, "error");
+  const data = JSON.parse(sent.init.body);
+  assert.deepEqual(data.to, [{ email: contact.email }]);
+  assert.equal(data.sender.email, settings.REPORT_FROM);
+  assert.ok(
+    data.textContent.includes(settings.REPORT_ORIGIN + "/report/" + id),
+  );
+  assert.doesNotMatch(data.textContent, /SecretInc|Founder|private@/);
+});
+test("ambiguous credentials disable delivery and failed Brevo requests do not retry", async () => {
+  const { DB } = setup();
+  let count = 0;
+  const run = (config) =>
+    sendReport(DB, config, contact.email, crypto.randomUUID(), async () => {
+      count++;
+      return Response.json({ id: "wrong-provider" });
+    });
+  assert.equal(await run({ ...settings, ...brevo }), "disabled");
+  assert.equal(await run({ ...brevo, REPORT_FROM: "bad" }), "disabled");
+  assert.equal(count, 0);
+  assert.equal(await run(brevo), "unconfirmed");
+  assert.equal(count, 1);
+});
