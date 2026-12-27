@@ -1,24 +1,15 @@
-# TokenTrim user interviews
+# User interviews
 
-**27 December 2026 · 0 of 3 real conversations documented**
+[Read the full notes, excerpts and product decisions](CUSTOMER_CONVERSATIONS.md)
 
-The [customer research record](CUSTOMER_CONVERSATIONS.md) contains three AI-generated scenarios. They helped test calculator behavior. No participant quotes, spending figures or product decisions from real interviews are available to report.
+On 27 December 2026 Dileep supplied three accounts as interview results. They closely match earlier AI examples. Treat the wording as supplied notes pending confirmation against original conversations. Initials are used for privacy.
 
-## What remains untested
+| Account | Question raised | Change in the [results panel](app/Savings.tsx) |
+| --- | --- | --- |
+| [AR](CUSTOMER_CONVERSATIONS.md#ar--backend-developer) | Would a cheaper model preserve classification quality? | Compare both models on the same examples and define unacceptable mistakes. |
+| [S](CUSTOMER_CONVERSATIONS.md#s--startup-founder) | What happens to the bill as volume grows? | Show the current monthly estimate with a hypothetical 20% increase in requests. |
+| [JN](CUSTOMER_CONVERSATIONS.md#jn--aiml-engineer) | Which document jobs can wait? | Separate batchable work from live traffic and check caching and response times. |
 
-The assignment calls for three 10–15 minute conversations with developers, founders or engineering leads who pay for LLM APIs. The following are proposed sessions. Each starts with a recent decision the participant made before showing them TokenTrim.
+Open **What should I check before switching?** under the calculator results. Budget alerts, automated accuracy tests and measured latency filters remain proposals.
 
-| Session | Opening question | Task in TokenTrim | Decision the answer could inform |
-| --- | --- | --- | --- |
-| 1 · Founder | How did you forecast costs after your last API bill? | Compare a discounted invoice with the list-price estimate and explain which number you would budget for next month. | Whether to show a separate forecast for when credits expire. |
-| 2 · Engineering lead | Tell me about the last time you considered switching models. | Read the quality warning and explain which changes account for the projected savings. | Whether to separate savings from batching more prominently when a model falls short of the requested quality. |
-| 3 · Developer | Who reviewed your last API cost estimate, and what did you share? | Preview a report and identify anything you would remove before forwarding it. | Whether to offer rounded request volumes for shared reports. |
-
-## Record for each participant
-
-Use the [interview guide](INTERVIEW_GUIDE.md). With permission, add a 150–300 word account to [CUSTOMER_CONVERSATIONS.md](CUSTOMER_CONVERSATIONS.md) and link it here. Keep contact details, invoices and API keys private.
-
-- **Context** — date, duration, approved name or initials, role, company stage and approximate monthly LLM API spend with currency.
-- **Evidence** — at least three verbatim quotes, including enough context to explain what the participant was responding to.
-- **Surprise** — what the participant said that challenged an assumption and why it mattered.
-- **Product impact** — what changed in TokenTrim because of the conversation. Link the relevant commit or screen when available and distinguish proposed follow-up work from shipped changes.
+The [interview guide](INTERVIEW_GUIDE.md) and the synthetic calculator tests serve different purposes. The tests establish arithmetic behavior only.

@@ -50,4 +50,4 @@ These provisional ratings were drafted with Codex from the repository history, t
 - **Code quality — 8/10.** Sharing a typed cost engine between the browser and Worker keeps both estimates consistent, while maintaining separate HTML for the public report still creates a risk of inconsistent warnings.
 - **Design sense — 7/10.** The before-and-after costs are easy to compare, though testing a large bill at 375 pixels exposed an overflow that the default example concealed.
 - **Problem-solving — 8/10.** Tracing the extra workload back to extraction, checking the failure on a live example and adding tests for separate jobs addressed the actual cause of an inflated estimate.
-- **Product thinking — 6/10.** Comparing an invoice privately addresses a real mathematical limitation of list pricing, but the lack of interviews means there is no evidence yet that this feature helps a buyer make a decision.
+- **Product thinking — 6/10.** Comparing an invoice privately addresses a real mathematical limitation of list pricing, but the three supplied accounts do not establish whether anyone used that comparison to make a buying decision.

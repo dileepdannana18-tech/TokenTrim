@@ -1,8 +1,56 @@
 # Customer conversations
 
-**Real interviews completed as of 25 December 2026 — 0 of 3.** The required customer research is outstanding. There are no participant quotes, names or reported customer bills here.
+Dileep reported three conversations on 27 December 2026. The notes closely follow AI-generated examples drafted before these accounts were supplied, including the spend ranges and wording. The excerpts reproduce the submitted notes, not independently verified transcripts. Dates and durations of the calls were not recorded here. Product analysis follows each set of excerpts.
 
-## Why use AI at this stage?
+## AR — Backend developer
+
+Early-stage startup, eight people · Estimated monthly LLM API spend of $150–$200.
+
+> We use GPT models for pretty much everything, even simple text classification.
+
+> We don’t have a good way to track how much each API costs.
+
+> I’d switch to a cheaper one if I can get the same output.
+
+The surprise in these notes is that the team already knew about less expensive options. Concern about output quality stopped the comparison before anyone checked the prices. A lower number alone would leave the developer with the same question about whether a switch is safe.
+
+AR suggested comparing models side by side with quality indicators and expected savings. TokenTrim already shows cost estimates and quality tiers. The new results checklist adds a practical test before switching. For classification, the team could run both models on the same labelled examples and include rare cases where a wrong answer matters. They should decide which mistakes would disqualify a model before looking at the savings. The tier is only a starting point. TokenTrim does not measure accuracy on the team's own inputs or track individual API calls.
+
+## S — Startup founder
+
+Bootstrapped startup, five people · Estimated monthly LLM API spend of $80–$120.
+
+> our api costs go up when we onboard new customers
+
+> we generally check our spend at the end of the month
+
+> i would like to see how much money we could save
+
+The unexpected detail is the uncertainty around a relatively small monthly bill. A month-end review tells the founder what happened after customers joined. It gives little guidance about the next group of customers. The notes suggest budget forecasting, alerts and comparisons across providers.
+
+The results checklist now shows what the current setup would cost with 20% more requests. For example, a $100 monthly estimate becomes $120 if the workload mix, tokens per request and prices stay constant. The 20% increase is an illustrative assumption chosen for the calculator. The founder did not supply a growth rate.
+
+This gives the team a quick planning figure alongside the savings estimate. If a new customer sends longer documents or uses a different model, the founder can edit those workloads individually. Budget alerts remain a proposal because the calculator has no live billing feed.
+
+## JN — AI/ML engineer
+
+Seed-stage company, 15 people · Estimated monthly LLM API spend of $300–$450.
+
+> We use premium models even for the simple repetitive doc tasks
+
+> A lot of our requests could be done in batches
+
+> Changing the model means testing for accuracy/latency
+
+The surprising point was the gap between recognising that document jobs could wait and calculating what that flexibility was worth. The notes give no measured share of eligible jobs, so there is no reliable dollar estimate for this team. JN suggested batch recommendations, cache opportunities and a latency filter.
+
+TokenTrim already estimates batch and cache discounts. The new checklist asks users to separate interactive traffic from documents with flexible deadlines before setting the batch share. A team could first keep its current model and measure whether a batch finishes before the document is needed. That isolates a scheduling decision from the extra accuracy tests required for a model change.
+
+For the remaining live traffic, the checklist calls out repeated prompt prefixes and response time measurement. A latency filter remains open because a provider's price alone cannot predict response times for a particular workload.
+
+## Earlier AI simulations
+
+The following examples are separate calculator tests and do not count toward the interview total.
 
 ChatGPT and Codex helped turn three assumptions about API buyers into test cases. These simulations let us check what the calculator actually does before asking people to try it. They cannot establish how real teams buy capacity, evaluate quality or decide what to share. Every dollar figure below comes from an invented input or a calculation against the project’s [pricing table](PRICING_SOURCES.md).
 
@@ -31,7 +79,3 @@ Imagine a developer preparing a budget review for a seed-stage company. Combine 
 The risk is that a public snapshot also contains exact volumes. A partner who knows how the company handles support might use those counts to estimate business activity. Removing contact details alone does not address that concern.
 
 The test passes synthetic private fields into the snapshot builder and checks that the resulting data excludes the invoice, company, email and original description. It also verifies that both exact counts remain visible. The sharing screen explains this exposure. For a real conversation, ask the developer to identify what they would remove before forwarding the report outside their team. Rounded volume bands are one possible improvement to evaluate.
-
-## Collecting real evidence
-
-Use the [interview guide](INTERVIEW_GUIDE.md) with three people who pay for LLM APIs. For each 10–15 minute conversation, record 150–300 words with approved initials, role, company stage, approximate monthly spend, three direct quotes, a surprising observation and a resulting product change. Keep private notes outside the public repository.

@@ -37,5 +37,7 @@
 **Hours worked:** 0.1 (approximate assisted release checks, excluding personal review)
 **Shipped today:** Rechecked the standard text price table and added independent off-peak and post-promotion comparisons. Verified a two-provider workload through editing, reload and sharing. All 60 automated tests, lint, type checking and the production build passed locally.
 **Learned:** For the mixed example, timing alone changes the $35.55 baseline to $18.15. Removing the Flash promotion instead gives $36.30. Keeping those scenarios separate prevents misleading savings.
-**Stuck on:** Automatic delivery needs a verified sender and credentials. Three real interviews are still outstanding. Synthetic tests cannot provide customer testimony.
+**Stuck on:** Automatic delivery needs a verified sender and credentials. Three accounts were supplied later today. Their close overlap with earlier AI examples leaves the exact quotations unconfirmed.
 **Tomorrow:** After the submission window, revisit the Flash baseline before January and validate the assumptions with paying API users.
+
+**Follow-up:** Added a checklist to the results for comparing quality, planning for 20% higher request volume and checking batch deadlines. [Research notes](USER_INTERVIEWS.md) distinguish the supplied accounts from synthetic calculator tests.

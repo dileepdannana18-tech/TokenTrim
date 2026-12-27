@@ -224,6 +224,25 @@ export default function Savings({ rows }: { rows: Workload[] }) {
         );
       })}
       <details>
+        <summary>What should I check before switching?</summary>
+        <p>
+          <strong>Compare quality.</strong> Run both models on the same examples,
+          including rare errors. Decide which mistakes would rule out a switch
+          before comparing costs.
+        </p>
+        <p>
+          <strong>Plan for growth.</strong> For 20% more requests at the same
+          mix, your current setup would cost about {usd(r.current * 1.2)} per
+          month at the same rates. Edit usage if new customers use different
+          models or longer prompts.
+        </p>
+        <p>
+          <strong>Check deadlines.</strong> Separate live requests from documents
+          that can wait. Try batching only the latter. Check repeated prefixes
+          for caching and measure response times on live traffic.
+        </p>
+      </details>
+      <details>
         <summary>How the estimate works</summary>
         <p>
           Compare keeping the model, switching all traffic, or routing up to 20%
