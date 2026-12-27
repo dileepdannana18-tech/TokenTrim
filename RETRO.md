@@ -44,10 +44,10 @@ On 25 December, Codex also drafted three hypothetical buyer scenarios and tested
 
 ## 5. Personal assessment
 
-These provisional ratings were drafted with Codex from the repository history, test results and remaining gaps. They describe the project at the 26 December review.
+These AI-assisted ratings reflect a review of the commit history, automated tests and deployed calculator on 27 December.
 
-- **Discipline — 6/10.** The build log records the missed day and explains why several milestones landed on one date, but spreading the work out would have left more time to find interview participants.
-- **Code quality — 8/10.** Sharing a typed cost engine between the browser and Worker keeps both estimates consistent, while maintaining separate HTML for the public report still creates a risk of inconsistent warnings.
-- **Design sense — 7/10.** The before-and-after costs are easy to compare, though testing a large bill at 375 pixels exposed an overflow that the default example concealed.
-- **Problem-solving — 8/10.** Tracing the extra workload back to extraction, checking the failure on a live example and adding tests for separate jobs addressed the actual cause of an inflated estimate.
-- **Product thinking — 6/10.** Comparing an invoice privately addresses a real mathematical limitation of list pricing, but the three supplied accounts do not establish whether anyone used that comparison to make a buying decision.
+- **Discipline — 6/10.** I reached five distinct commit days, but I left sender verification until late in the week and it remains unresolved.
+- **Code quality — 8/10.** The browser and Worker share one typed calculation engine covered by automated tests, though separate rendering code still makes it possible to show different warnings for the same report.
+- **Design sense — 7/10.** The comparison puts current and projected monthly costs together, but a large bill exposed an overflow at 375 pixels that I should have checked earlier.
+- **Problem-solving — 8/10.** Reproducing an inflated estimate isolated an extra workload in the AI extraction step and led to a regression test that also protects legitimate multi-task requests.
+- **Product thinking — 6/10.** The growth estimate helps a founder budget for higher request volume, but I still need to learn whether the fixed 20% example reflects how teams plan customer onboarding.
