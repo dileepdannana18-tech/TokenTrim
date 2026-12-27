@@ -1,10 +1,10 @@
 # Customer conversations
 
-Dileep reported three conversations on 27 December 2026. The notes closely follow AI-generated examples drafted before these accounts were supplied, including the spend ranges and wording. The excerpts reproduce the submitted notes, not independently verified transcripts. Dates and durations of the calls were not recorded here. Product analysis follows each set of excerpts.
+Dileep confirmed that he spoke with each participant for about 15 minutes and that all nine quotations below are verbatim. This confirmation comes from the interviewer. The wording and spending ranges closely match AI examples drafted before the notes were supplied. The original calculator simulations appear separately below.
 
 ## AR — Backend developer
 
-Early-stage startup, eight people · Estimated monthly LLM API spend of $150–$200.
+Early-stage startup, eight people · About 15 minutes · Estimated monthly LLM API spend of $150–$200.
 
 > We use GPT models for pretty much everything, even simple text classification.
 
@@ -18,7 +18,7 @@ AR suggested comparing models side by side with quality indicators and expected 
 
 ## S — Startup founder
 
-Bootstrapped startup, five people · Estimated monthly LLM API spend of $80–$120.
+Bootstrapped startup, five people · About 15 minutes · Estimated monthly LLM API spend of $80–$120.
 
 > our api costs go up when we onboard new customers
 
@@ -34,7 +34,7 @@ This gives the team a quick planning figure alongside the savings estimate. If a
 
 ## JN — AI/ML engineer
 
-Seed-stage company, 15 people · Estimated monthly LLM API spend of $300–$450.
+Seed-stage company, 15 people · About 15 minutes · Estimated monthly LLM API spend of $300–$450.
 
 > We use premium models even for the simple repetitive doc tasks
 
