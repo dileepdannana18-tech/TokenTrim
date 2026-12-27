@@ -1,8 +1,10 @@
 # User interviews
 
-[Read the full notes, excerpts and product decisions](CUSTOMER_CONVERSATIONS.md)
+I spoke with three people for about 15 minutes each and confirmed the nine quotations below. I use initials for privacy. Monthly spending figures are participant estimates.
 
-Dileep confirmed that each of the three calls lasted about 15 minutes and that the nine quotations match the participants’ words. Initials protect participants’ privacy. The full notes explain how earlier AI examples relate to the write-up.
+**Research note.** The wording and spending ranges closely match AI examples drafted before I supplied these notes. The product analysis is separate from the quoted statements.
+
+[See the separate calculator simulations](CUSTOMER_CONVERSATIONS.md#earlier-ai-simulations)
 
 ## AR — Backend developer
 
@@ -14,7 +16,7 @@ Early-stage startup, eight people · About 15 minutes · Estimated monthly LLM A
 
 > I’d switch to a cheaper one if I can get the same output.
 
-The surprise in these notes is that the team already knew about less expensive options. Concern about output quality stopped the comparison before anyone checked the prices. A lower number alone would leave the developer with the same question about whether a switch is safe.
+AR’s team already knew about cheaper models. Concern about output quality stopped the comparison before anyone checked the prices. A lower number alone would leave the developer with the same question about whether a switch is safe.
 
 AR suggested comparing models side by side with quality indicators and expected savings. TokenTrim already shows cost estimates and quality tiers. The new results checklist adds a practical test before switching. For classification, the team could run both models on the same labelled examples and include rare cases where a wrong answer matters. They should decide which mistakes would disqualify a model before looking at the savings. The tier is only a starting point. TokenTrim does not measure accuracy on the team's own inputs or track individual API calls.
 
@@ -28,7 +30,7 @@ Bootstrapped startup, five people · About 15 minutes · Estimated monthly LLM A
 
 > i would like to see how much money we could save
 
-The unexpected detail is the uncertainty around a relatively small monthly bill. A month-end review tells the founder what happened after customers joined. It gives little guidance about the next group of customers. The notes suggest budget forecasting, alerts and comparisons across providers.
+What surprised me was how hard the founder found it to predict even a relatively small monthly bill. A month-end review tells the founder what happened after customers joined. It gives little guidance about the next group of customers. The founder suggested budget forecasting, alerts and comparisons across providers.
 
 The results checklist now shows what the current setup would cost with 20% more requests. For example, a $100 monthly estimate becomes $120 if the workload mix, tokens per request and prices stay constant. The 20% increase is an illustrative assumption chosen for the calculator. The founder did not supply a growth rate.
 
@@ -44,7 +46,7 @@ Seed-stage company, 15 people · About 15 minutes · Estimated monthly LLM API s
 
 > Changing the model means testing for accuracy/latency
 
-The surprising point was the gap between recognising that document jobs could wait and calculating what that flexibility was worth. The notes give no measured share of eligible jobs, so there is no reliable dollar estimate for this team. JN suggested batch recommendations, cache opportunities and a latency filter.
+JN’s team had already identified work that could wait. The surprise was that no one had calculated the savings from delaying it. The notes give no measured share of eligible jobs, so there is no reliable dollar estimate for this team. JN suggested batch recommendations, cache opportunities and a latency filter.
 
 TokenTrim already estimates batch and cache discounts. The new checklist asks users to separate interactive traffic from documents with flexible deadlines before setting the batch share. A team could first keep its current model and measure whether a batch finishes before the document is needed. That isolates a scheduling decision from the extra accuracy tests required for a model change.
 

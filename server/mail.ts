@@ -62,20 +62,26 @@ export async function sendReport(
       if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email))
         return "unconfirmed";
       const [deployment, token] = settings.GOOGLE_REPORT_RELAY.split(":");
-      const signal = AbortSignal.timeout(11000);
+      const signal = AbortSignal.timeout(22000);
       const reply = await send("https://script.google.com/macros/s/" + deployment + "/exec", {
         method: "POST", redirect: "manual", signal,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ token, email, id }),
       });
-      if (reply.status !== 302 && reply.status !== 303) return "unconfirmed";
-      const location = new URL(reply.headers.get("Location") || "");
-      if (location.origin !== "https://script.googleusercontent.com" ||
-          location.pathname !== "/macros/echo" || location.username || location.password)
-        return "unconfirmed";
-      const receipt = await send(location.href, {method: "GET", redirect: "error", signal});
-      return receipt.ok && (await receipt.json() as {ok?: boolean}).ok === true
-        ? "accepted" : "unconfirmed";
+      // ContentService can hand back a one-time URL. Never replay the POST
+      // or forward the relay credential to a redirect destination.
+      let receipt = reply;
+      for (let hop = 0; hop < 3 && [301, 302, 303].includes(receipt.status); hop++) {
+        const location = new URL(receipt.headers.get("Location") || "", receipt.url || "https://script.google.com/");
+        if (location.origin !== "https://script.googleusercontent.com" ||
+            location.username || location.password ||
+            !/^\/macros\/(?:echo|s\/[A-Za-z0-9_-]+\/exec)\/?$/.test(location.pathname))
+          return "unconfirmed";
+        receipt = await send(location.href, {method: "GET", redirect: "manual", signal});
+      }
+      if (!receipt.ok) return "unconfirmed";
+      const result = await receipt.json() as {ok?: boolean};
+      return result.ok === true ? "accepted" : "unconfirmed";
     }
     const brevoKey = settings.BREVO_API_KEY?.trim();
     const subject = "Your TokenTrim cost report";

@@ -378,3 +378,41 @@ test("Google relay sends only the requested report and never forwards the secret
   assert.equal(await run(relay,bad,"one@example.org,two@example.org"), "unconfirmed");
   assert.equal(count,1);
 });
+
+test("direct relay receipts require explicit acceptance and never retry the send", async () => {
+  const relay = { GOOGLE_REPORT_RELAY: "x".repeat(50) + ":" + "a".repeat(64) };
+  for (const [reply, expected] of [
+    [Response.json({ok:true}), "accepted"],
+    [Response.json({ok:false}), "unconfirmed"],
+    [Response.json({ok:"true"}), "unconfirmed"],
+    [new Response("<html>Login</html>"), "unconfirmed"],
+    [new Response(null, {status: 503}), "unconfirmed"],
+    [Response.redirect("https://script.googleusercontent.com/other",302), "unconfirmed"],
+    [Response.redirect("https://script.googleusercontent.com/macros/echo",307), "unconfirmed"],
+  ]) {
+    let calls = 0;
+    assert.equal(await sendReport(setup().DB, relay, "r@example.org", crypto.randomUUID(),
+      async () => { calls++; return reply; }), expected);
+    assert.equal(calls, 1);
+  }
+});
+
+test("relay receipt redirects are bounded and always use credential-free GETs", async () => {
+  const relay = { GOOGLE_REPORT_RELAY: "x".repeat(50) + ":" + "a".repeat(64) };
+  for (const stop of [2, 10]) {
+    const requests = [];
+    const result = await sendReport(setup().DB, relay, "r@example.org", crypto.randomUUID(),
+      async (_, init) => {
+        requests.push(init);
+        return requests.length > stop ? Response.json({ok:true})
+          : Response.redirect("https://script.googleusercontent.com/macros/echo?test",303);
+      });
+    assert.equal(result, stop === 2 ? "accepted" : "unconfirmed");
+    assert.equal(requests.length, Math.min(stop+1,4));
+    for (const request of requests.slice(1)) {
+      assert.equal(request.method, "GET");
+      assert.equal(request.body, undefined);
+      assert.equal(request.headers, undefined);
+    }
+  }
+});

@@ -63,7 +63,7 @@ export default function Share({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ rows, contact }),
-        signal: AbortSignal.timeout(15000),
+        signal: AbortSignal.timeout(30000),
       });
       if (!response.ok) {
         status(
@@ -81,9 +81,9 @@ export default function Share({
       status(
         result.contactSaved
           ? result.delivery === "accepted"
-            ? "Report email accepted for delivery. You can also copy the link below."
+            ? "Report saved. Your email was accepted for delivery. Check your inbox or copy the link below."
             : result.delivery === "unconfirmed"
-              ? "Contact saved. Email delivery is unconfirmed. Copy your link below."
+              ? "Report saved. Check your inbox and spam folder. If the email hasn’t arrived, use the link below."
               : "Contact saved. No email was sent. Copy your link below."
           : "Report saved. Anyone with this link can view the snapshot.",
       );

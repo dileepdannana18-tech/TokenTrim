@@ -130,3 +130,7 @@ These tests do not confirm real inbox delivery.
 Run `node --test tests/workload.mjs` for the three scenario checks. They cover mixed-provider totals with repeated models and unchanged inputs, unaffected and empty workloads, and both input and output charges for DeepSeek V4 Pro and Gemini 3.8 Flash.
 
 For the browser check, switch the default example to DeepSeek Flash. Add a second workload with Google Gemini 3.8 Flash and leave the remaining inputs unchanged. Reload and check $35.55 current spend, $18.15 with only DeepSeek off-peak, and $36.30 with only the Gemini promotion removed. Saving a report must retain the original $35.55 baseline. Verified locally at 320, 375, 768 and 1280 pixels with no horizontal overflow.
+
+## Report email receipts
+
+Run `node --test tests/reports.mjs` to check direct responses, redirect limits, missing receipts and invalid responses. Only an explicit positive Google response counts as acceptance. An inbox check remains separate. The first live test reached the inbox despite a missing receipt. Never retry the send solely because the receipt is missing.
