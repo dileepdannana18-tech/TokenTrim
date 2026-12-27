@@ -39,3 +39,9 @@ Testing with maximum input values exposed a total wider than its column in the s
 The optional contact form checks mail configuration when opened. The Worker returns a boolean without revealing credentials or sender details. It cannot verify domain ownership or inbox delivery. A rejected or missing configuration leaves the copyable link available.
 
 The production status check returned email disabled. Added an optional Brevo adapter alongside Resend and a recipient-free email draft for visitors who want to share a link themselves. The server accepts one configured provider at a time and never retries through a different vendor. Only simulated responses have been tested for Brevo.
+
+## 27 December 2026
+
+Rechecked standard input and output prices for the 19 listed models against the six provider pages in [pricing sources](PRICING_SOURCES.md). The standard rates stayed the same. Added two independent comparisons to show how much timing matters. One moves only DeepSeek usage to off-peak hours. The other applies the announced January rates to Gemini 3.8 Flash. Counting either change as a guaranteed saving would distort the comparison, so neither affects the optimisation engine or the public snapshot.
+
+This is a dated pricing snapshot. Update the Flash baseline and retire the promotion comparison when the published January rates take effect. The manual email draft remains available while automatic inbox delivery is disabled. Customer research remains unverified beyond synthetic checks.

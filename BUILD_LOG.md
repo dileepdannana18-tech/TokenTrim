@@ -32,3 +32,10 @@
 **Learned:** The default workload hid a 23-pixel overflow at 375 pixels. Maximum traffic and token counts reproduced it. Retested the calculator and report at six widths.
 **Stuck on:** The local test exercised the disabled-email path. Live inbox delivery has not been verified. Real interview evidence remains outstanding.
 **Tomorrow:** Recheck prices, run the final mobile audit, verify the public release and count actual commit dates before reviewing the submission form.
+
+## Day 6 — 2026-12-27
+**Hours worked:** 0.1 (approximate assisted release checks, excluding personal review)
+**Shipped today:** Rechecked the standard text price table and added independent off-peak and post-promotion comparisons. Verified a two-provider workload through editing, reload and sharing. All 60 automated tests, lint, type checking and the production build passed locally.
+**Learned:** For the mixed example, timing alone changes the $35.55 baseline to $18.15. Removing the Flash promotion instead gives $36.30. Keeping those scenarios separate prevents misleading savings.
+**Stuck on:** Automatic delivery needs a verified sender and credentials. Three real interviews are still outstanding. Synthetic tests cannot provide customer testimony.
+**Tomorrow:** After the submission window, revisit the Flash baseline before January and validate the assumptions with paying API users.

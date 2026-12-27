@@ -91,3 +91,21 @@ export function cost(w: Workload) {
     1e9;
   return { input, output, total };
 }
+
+// Independent list-price comparisons. Do not mix these with engine savings.
+export function priceScenarios(rows: Workload[]) {
+  let current = 0,
+    deepSeek = 0,
+    flash = 0;
+  for (const row of rows) {
+    const amount = cost(row).total;
+    current += amount;
+    if (row.provider === "DeepSeek") deepSeek += amount;
+    if (row.provider === "Google" && row.model === "Gemini 3.8 Flash")
+      flash += amount;
+  }
+  return {
+    offPeak: deepSeek ? current - deepSeek / 2 : null,
+    afterPromotion: flash ? current + flash : null,
+  };
+}

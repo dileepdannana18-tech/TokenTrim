@@ -1,6 +1,6 @@
 # TokenTrim retrospective
 
-This retrospective covers the assisted build through 26 December 2026.
+This retrospective covers the assisted build through 27 December 2026.
 
 ## 1. The hardest bug
 

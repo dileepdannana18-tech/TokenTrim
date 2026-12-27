@@ -2,13 +2,14 @@ import Invoice from "./Invoice";
 import Share from "./Share";
 import { levers, report } from "../lib/engine";
 import { catalog, tierNames } from "../lib/catalog";
-import { sources, type Workload } from "../lib/workload";
+import { priceScenarios, sources, type Workload } from "../lib/workload";
 const usd = (n: number) =>
   n > 0 && n < 0.01
     ? "< $0.01"
     : n.toLocaleString("en-US", { style: "currency", currency: "USD" });
 export default function Savings({ rows }: { rows: Workload[] }) {
   const r = report(rows);
+  const scenarios = priceScenarios(rows);
   const needsReview = r.lines.some((line) => line.belowFloor);
   return (
     <section className="savings" id="savings">
@@ -66,6 +67,29 @@ export default function Savings({ rows }: { rows: Workload[] }) {
           {rows.length === 1 ? "" : "s"}.
         </p>
       </div>
+      {(scenarios.offPeak !== null || scenarios.afterPromotion !== null) && (
+        <div className="flag">
+          <h3>What could change your monthly bill?</h3>
+          {scenarios.offPeak !== null && (
+            <p>
+              If all DeepSeek traffic ran off-peak, your total list cost would
+              be <strong>{usd(scenarios.offPeak)} per month</strong>
+            </p>
+          )}
+          {scenarios.afterPromotion !== null && (
+            <p>
+              With Gemini 3.8 Flash at its announced 1 January 2027 rates, your
+              total list cost would be{" "}
+              <strong>{usd(scenarios.afterPromotion)} per month</strong>
+            </p>
+          )}
+          <p>
+            Each comparison changes one rate assumption and keeps other
+            workloads at current prices. These amounts are excluded from the
+            savings above.
+          </p>
+        </div>
+      )}
       <Invoice
         key={"invoice-" + JSON.stringify(rows)}
         current={r.current}

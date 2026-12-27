@@ -395,7 +395,10 @@ export default function Home() {
           tools, storage, taxes and free allowances. DeepSeek uses peak prices.
           This estimates spend and does not check model context limits.
         </p>
-        <p>Checked 22 December 2026. Annual figures use 12 identical months.</p>
+        <p>
+          Standard text rates checked 27 December 2026. Annual figures use 12
+          identical months.
+        </p>
         {providers.map((p) => (
           <a key={p} href={sources[p]} target="_blank" rel="noreferrer">
             {p}
