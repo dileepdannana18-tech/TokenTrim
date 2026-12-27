@@ -13,7 +13,7 @@ flowchart TD
   I --> J[(D1 snapshots)]
   I -->|Consent| K[(D1 leads)]
   J --> L[Public HTML and PNG]
-  K -->|Configured and within quota| M[Resend or Brevo report link]
+  K -->|Configured and within quota| M[Google Apps Script, Resend or Brevo]
 ```
 
 ## Why these boundaries
@@ -28,7 +28,7 @@ The server recomputes a shared result from validated rows and persists a project
 
 ## Operating limits
 
-The hosted path reserves three attempts per IP per minute and ten globally per UTC day, counting failures. Output is capped at 768 tokens and the hosted wait at 12 seconds. The local Ollama wait is 35 seconds. Manual entry needs neither quota. See [budget assumptions](PRICING_SOURCES.md#intake-budget). Email gets a separate five-second timeout. Global limits can be exhausted by a few users, an intentional availability trade-off for this demo.
+The hosted path reserves three attempts per IP per minute and ten globally per UTC day, counting failures. Output is capped at 768 tokens and the hosted wait at 12 seconds. The local Ollama wait is 35 seconds. Manual entry needs neither quota. See [budget assumptions](PRICING_SOURCES.md#intake-budget). The Google relay has a 22-second timeout. Resend and Brevo each use five seconds. Only one provider is active at a time. The Worker sends the report ID and recipient to the relay, which constructs the link using the fixed production origin. Receipt redirects use GET without the secret. Global limits can be exhausted by a few users, an intentional availability trade-off for this demo.
 
 ## At 10,000 reports per day
 

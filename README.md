@@ -28,7 +28,7 @@ With Node.js 24 and npm, run `npm ci` and `npm run dev`. Open http://localhost:3
 4. Keep the pricing table in source so reviewers can trace each price to a dated document. Refresh it manually when prices change.
 5. Display standard rates before discounts to give every optimisation a common comparison point.
 
-See [pricing](PRICING_SOURCES.md) and [checks](TESTS.md). This is a development build. The public Worker provides AI-assisted entry through Cloudflare Workers AI and D1. The shared limit is ten attempts per UTC day. Manual entry continues when that allowance runs out. Public reports are available. Email delivery is pending. The calculator compares the three cheapest qualifying models, evaluates routing, estimates batch and cache savings, and shows an optional capacity discount. See [model tiers](MODEL_TIERS.md) for the evidence and assumptions.
+See [pricing](PRICING_SOURCES.md) and [checks](TESTS.md). The public Worker provides AI-assisted entry through Cloudflare Workers AI and D1. The shared limit is ten attempts per UTC day. Manual entry continues when that allowance runs out. Public reports are available. The live app sends requested report links through Google Apps Script. A [production test](TESTS.md#report-email-receipts) verified inbox delivery. The calculator compares the three cheapest qualifying models, evaluates routing, estimates batch and cache savings, and shows an optional capacity discount. See [model tiers](MODEL_TIERS.md) for the evidence and assumptions.
 
 ## AI-assisted entry
 
@@ -49,6 +49,8 @@ The optional form saves contact details separately with explicit consent. The li
 Apply both SQL files in drizzle in order to a new D1 database. Bind it as DB and configure your own database ID before deploying. For local sharing tests use npm run local. Local SQLite data disappears on restart.
 
 ## Optional report email
+
+Production uses a dedicated Google account. This differs from the providers named in the brief. Resend is supported but requires a verified sending domain.
 
 Configure exactly one provider through Cloudflare Worker secrets. For Resend or Brevo, use `npx wrangler secret put REPORT_FROM` for the verified sender address and `npx wrangler secret put REPORT_ORIGIN` for the canonical HTTPS origin without a trailing slash. For TokenTrim the origin is `https://tokentrim.reachsky312.workers.dev`.
 

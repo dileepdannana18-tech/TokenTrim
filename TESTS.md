@@ -134,3 +134,5 @@ For the browser check, switch the default example to DeepSeek Flash. Add a secon
 ## Report email receipts
 
 Run `node --test tests/reports.mjs` to check direct responses, redirect limits, missing receipts and invalid responses. Only an explicit positive Google response counts as acceptance. An inbox check remains separate. The first live test reached the inbox despite a missing receipt. Never retry the send solely because the receipt is missing.
+
+**27 December production check.** After the receipt update, all 63 automated tests passed. On the deployed calculator, a synthetic workload with 40,000 monthly requests exposed **Save with email**. One consented save showed “Your email was accepted for delivery.” The recipient inbox contained the matching report URL. This checks one Google Apps Script delivery and does not establish deliverability for every recipient.

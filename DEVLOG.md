@@ -44,4 +44,8 @@ The production status check returned email disabled. Added an optional Brevo ada
 
 Rechecked standard input and output prices for the 19 listed models against the six provider pages in [pricing sources](PRICING_SOURCES.md). The standard rates stayed the same. Added two independent comparisons to show how much timing matters. One moves only DeepSeek usage to off-peak hours. The other applies the announced January rates to Gemini 3.8 Flash. Counting either change as a guaranteed saving would distort the comparison, so neither affects the optimisation engine or the public snapshot.
 
-This is a dated pricing snapshot. Update the Flash baseline and retire the promotion comparison when the published January rates take effect. The manual email draft remains available while automatic inbox delivery is disabled. Customer research remains unverified beyond synthetic checks.
+This is a dated pricing snapshot. Update the Flash baseline and retire the promotion comparison when the published January rates take effect.
+
+### 27 December — Delivery and research follow-up
+
+The first report arrived even though the site could not confirm the email. Expanded receipt handling and tested a second report without registering for price alerts. The site showed acceptance and the same report link arrived in the inbox. The manual draft remains available. [Interview notes](USER_INTERVIEWS.md) include the interviewer’s confirmation of the durations and quotations, with the earlier AI examples disclosed separately.

@@ -46,7 +46,7 @@ On 25 December, Codex also drafted three hypothetical buyer scenarios and tested
 
 I reviewed and approved all five ratings. Codex helped draft the explanations using the commit history, automated tests and deployed calculator.
 
-- **Discipline — 6/10.** I reached five distinct commit days, but I left sender verification until late in the week and it remains unresolved.
+- **Discipline — 6/10.** I reached five distinct commit days, but I left sender setup until the final day and had little time to investigate the first missing receipt.
 - **Code quality — 8/10.** The browser and Worker share one typed calculation engine covered by automated tests, though separate rendering code still makes it possible to show different warnings for the same report.
 - **Design sense — 7/10.** The comparison puts current and projected monthly costs together, but a large bill exposed an overflow at 375 pixels that I should have checked earlier.
 - **Problem-solving — 8/10.** Reproducing an inflated estimate isolated an extra workload in the AI extraction step and led to a regression test that also protects legitimate multi-task requests.
