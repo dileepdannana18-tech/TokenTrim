@@ -2,7 +2,7 @@
 
 [Read the full notes, excerpts and product decisions](CUSTOMER_CONVERSATIONS.md)
 
-On 27 December 2026 Dileep supplied three accounts as interview results. They closely match earlier AI examples. Treat the wording as supplied notes pending confirmation against original conversations. Initials are used for privacy.
+Dileep confirmed that each of the three calls lasted about 15 minutes and that the nine quotations match the participants’ words. Initials protect participants’ privacy. The full notes explain how earlier AI examples relate to the write-up.
 
 | Account | Question raised | Change in the [results panel](app/Savings.tsx) |
 | --- | --- | --- |
