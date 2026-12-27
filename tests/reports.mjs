@@ -350,3 +350,31 @@ test("ambiguous credentials disable delivery and failed Brevo requests do not re
   assert.equal(await run(brevo), "unconfirmed");
   assert.equal(count, 1);
 });
+
+test("Google relay sends only the requested report and never forwards the secret", async () => {
+  const relay = { GOOGLE_REPORT_RELAY: "x".repeat(50) + ":" + "a".repeat(64) };
+  const id = crypto.randomUUID();
+  const email = "recipient@example.org";
+  const run = (config, send, address = email) =>
+    sendReport(setup().DB, config, address, id, send);
+  const calls = [];
+  const response = await run(relay, async (url, init) => {
+    calls.push({url, init});
+    return calls.length === 1
+      ? Response.redirect("https://script.googleusercontent.com/macros/echo?test",302)
+      : Response.json({ok:true});
+  });
+  assert.equal(response, "accepted");
+  assert.deepEqual(JSON.parse(calls[0].init.body), {token:"a".repeat(64),email,id});
+  assert.equal(calls[0].init.redirect, "manual");
+  assert.equal(calls[1].init.method, "GET");
+  assert.equal(calls[1].init.body, undefined);
+  assert.equal(calls[1].init.headers, undefined);
+  assert.equal(await run({...settings,...relay}), "disabled");
+  assert.equal(await run({GOOGLE_REPORT_RELAY:"bad"}), "disabled");
+  let count = 0;
+  const bad = async () => {count++;return Response.redirect("https://example.org/macros/echo",302)};
+  assert.equal(await run(relay,bad), "unconfirmed");
+  assert.equal(await run(relay,bad,"one@example.org,two@example.org"), "unconfirmed");
+  assert.equal(count,1);
+});

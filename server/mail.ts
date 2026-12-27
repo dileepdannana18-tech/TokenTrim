@@ -1,5 +1,6 @@
 import { reserveSQL, type Database } from "./intake.ts";
 export type MailSettings = {
+  GOOGLE_REPORT_RELAY?: string;
   RESEND_API_KEY?: string;
   BREVO_API_KEY?: string;
   REPORT_FROM?: string;
@@ -8,6 +9,10 @@ export type MailSettings = {
 export function mailConfigured(settings: MailSettings) {
   const { RESEND_API_KEY, BREVO_API_KEY, REPORT_FROM, REPORT_ORIGIN } =
     settings;
+  if (settings.GOOGLE_REPORT_RELAY?.trim()) {
+    return !RESEND_API_KEY?.trim() && !BREVO_API_KEY?.trim() &&
+      /^[A-Za-z0-9_-]{30,180}:[a-f0-9]{64}$/.test(settings.GOOGLE_REPORT_RELAY);
+  }
   if (
     !!RESEND_API_KEY?.trim() === !!BREVO_API_KEY?.trim() ||
     !REPORT_FROM?.trim() ||
@@ -53,6 +58,25 @@ export async function sendReport(
         .first();
     if (!(await reserve(recipient, 2)) || !(await reserve("total", 25)))
       return "limited";
+    if (settings.GOOGLE_REPORT_RELAY?.trim()) {
+      if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email))
+        return "unconfirmed";
+      const [deployment, token] = settings.GOOGLE_REPORT_RELAY.split(":");
+      const signal = AbortSignal.timeout(11000);
+      const reply = await send("https://script.google.com/macros/s/" + deployment + "/exec", {
+        method: "POST", redirect: "manual", signal,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token, email, id }),
+      });
+      if (reply.status !== 302 && reply.status !== 303) return "unconfirmed";
+      const location = new URL(reply.headers.get("Location") || "");
+      if (location.origin !== "https://script.googleusercontent.com" ||
+          location.pathname !== "/macros/echo" || location.username || location.password)
+        return "unconfirmed";
+      const receipt = await send(location.href, {method: "GET", redirect: "error", signal});
+      return receipt.ok && (await receipt.json() as {ok?: boolean}).ok === true
+        ? "accepted" : "unconfirmed";
+    }
     const brevoKey = settings.BREVO_API_KEY?.trim();
     const subject = "Your TokenTrim cost report";
     const text = [
