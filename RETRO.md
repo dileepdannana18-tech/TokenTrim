@@ -44,7 +44,7 @@ On 25 December, Codex also drafted three hypothetical buyer scenarios and tested
 
 ## 5. Personal assessment
 
-These AI-assisted ratings reflect a review of the commit history, automated tests and deployed calculator on 27 December.
+I reviewed and approved all five ratings. Codex helped draft the explanations using the commit history, automated tests and deployed calculator.
 
 - **Discipline — 6/10.** I reached five distinct commit days, but I left sender verification until late in the week and it remains unresolved.
 - **Code quality — 8/10.** The browser and Worker share one typed calculation engine covered by automated tests, though separate rendering code still makes it possible to show different warnings for the same report.
